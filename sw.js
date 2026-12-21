@@ -1,5 +1,5 @@
 // Garde l'appli disponible hors connexion (au marché, par exemple).
-const CACHE = 'diners-v1';
+const CACHE = 'diners-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
