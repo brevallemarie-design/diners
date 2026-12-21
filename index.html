@@ -228,6 +228,7 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
 .fav-card small{color:var(--soft);font-size:14px}
 .fav-card .pl{width:64px;flex:none}
 .empty{border:3px dashed var(--ink);border-radius:10px;padding:18px;margin-top:20px;max-width:640px}
+.lunch{margin-top:16px;border:3px solid var(--ink);border-radius:10px;padding:14px 18px;background:var(--card);display:flex;gap:14px;align-items:center;box-shadow:6px 6px 0 #0078bf}.lunch svg{flex:none;width:48px;height:48px}.lunch p{margin:0}
 </style>
 </head>
 <body>
@@ -252,7 +253,7 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
       <div class="facts">
         <span class="chip">4 soirs de semaine</span>
         <span class="chip">2 dîners de week-end</span>
-        <span class="chip">2 adultes, 2 filles</span>
+        <span class="chip">Restes pour 2 midis</span>
         <span class="chip">Run mar, mer, jeu, dim</span>
       </div>
     </div>
@@ -323,7 +324,7 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
     <div class="top">
       <div>
         <h2>La liste du marché</h2>
-        <p style="margin-top:10px">Tout pour les six dîners, rangé par étal. Les cases cochées restent cochées sur ce téléphone. <span class="count" id="count"></span></p>
+        <p style="margin-top:10px">Tout pour les six dîners et les restes des midis, rangé par étal. Les cases cochées restent cochées sur ce téléphone. <span class="count" id="count"></span></p>
       </div>
       <button type="button" id="reset">Tout décocher</button>
     </div>
@@ -331,7 +332,7 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
   </div>
 </section>
 
-<footer>Livret de dîners d'hiver · janvier · quantités pour 2 adultes et 2 enfants</footer>
+<footer>Livret de dîners d'hiver · janvier · quantités pour 4 adultes et 2 enfants : le dîner et 2 parts pour les midis</footer>
 
 <script>
 {
@@ -375,11 +376,12 @@ const M=[
 {id:'lundi',day:'Lundi',short:'Lun',c:'#2e8b57',tag:'Veille de run',
  title:'Penne aux poireaux fondants & lieu au citron',
  sub:'Des poireaux tout doux, du poisson qui s\'effeuille et des pâtes complètes. Le plat qui fait dire « encore » aux enfants.',
- time:'25 min',when:'Semaine',
+ time:'30 min',when:'Semaine',
  why:'<b>Demain, run du midi.</b> Les pâtes complètes remplissent les réserves de glucides sans alourdir, et le poisson maigre se digère vite.',
  plate:{seed:11,base:'#f5ead0',food:[{k:'tube',n:22,s:9,c:'#e8c27a'},{k:'ring',n:12,s:6,c:'#8cc56a',c2:'#d9efc4'},{k:'chunk',n:6,s:9,c:'#fbf8f2'},{k:'leaf',n:7,s:5,c:'#2f8f4a'},{k:'dot',n:3,s:5,r:40,c:'#ffd23f'}]},
- ing:[['300 g','penne complètes'],['3','poireaux'],['400 g','filet de lieu ou de cabillaud'],['1','citron bio'],['15 cl','crème fraîche légère'],['1 noix','de beurre et 1 c. à s. d\'huile d\'olive'],['½ bouquet','de persil plat'],['','sel, poivre (pour les adultes)']],
- steps:['Fendez les poireaux, rincez-les et émincez-les finement. Faites-les fondre 12 min à couvert dans le beurre et l\'huile avec 3 c. à s. d\'eau, à feu moyen.','Pendant ce temps, faites cuire les penne. Gardez une tasse d\'eau de cuisson.','Coupez le lieu en gros cubes et posez-les sur les poireaux. Couvrez et laissez cuire 6 à 8 min, le poisson doit s\'effeuiller.','Ajoutez la crème, le zeste du citron et un peu d\'eau de cuisson. Mélangez délicatement avec les pâtes.','Servez les filles d\'abord, puis salez, poivrez, pressez le citron et parsemez de persil pour les adultes.'],
+ ing:[["500 g", "penne complètes"], ["5", "poireaux"], ["700 g", "filet de lieu ou de cabillaud, sans peau"], ["2", "citrons bio"], ["25 cl", "crème fraîche légère"], ["30 g", "beurre et 2 c. à s. d'huile d'olive"], ["1 bouquet", "de persil plat"], ["", "sel, poivre (pour les adultes)"]],
+ steps:["Mettez 4 litres d'eau à chauffer dans une grande casserole pour les pâtes. Préparez les poireaux : coupez la racine et le vert foncé, fendez-les en deux dans la longueur, rincez-les sous l'eau en écartant les feuilles (il y a souvent de la terre), puis coupez-les en demi-rondelles de 5 mm.", "Dans une grande sauteuse, faites chauffer le beurre et l'huile à feu moyen. Ajoutez les poireaux et 5 c. à s. d'eau, puis couvrez. Laissez fondre 12 min en remuant toutes les 3 min. Ils doivent devenir tendres et translucides, sans dorer.", "Quand l'eau bout, salez-la et versez les penne. Faites-les cuire le temps indiqué sur le paquet (10 à 12 min). Avant d'égoutter, gardez une tasse d'eau de cuisson.", "Pendant que les pâtes cuisent, coupez le poisson en cubes de 3 cm. Posez-les sur les poireaux sans remuer, couvrez et laissez cuire 6 à 8 min à feu doux. C'est cuit quand la chair est blanche et se détache en lamelles à la fourchette.", "Râpez le zeste d'un citron. Versez la crème et le zeste dans la sauteuse, ajoutez les penne égouttées et 3 à 4 c. à s. d'eau de cuisson. Mélangez doucement, en soulevant, pour ne pas casser le poisson.", "Servez les filles. Mettez 2 parts en boîte pour les midis. Pour les adultes, ajoutez ensuite sel, poivre, le jus d'un citron et le persil ciselé."],
+ lunch:"Se réchauffe 1 min 30 au micro-ondes avec une cuillère d'eau, ou se mange froid en salade avec un filet de citron. 2 jours au frigo.",
  baby:['Penne cuites 2 min de plus et coupées en tronçons, faciles à attraper.','Environ 20 g de poisson émietté, en vérifiant bien les arêtes.','Poireaux fondants tels quels, sans sel ni poivre.'],
  kid:['On l\'appelle « nid de pâtes » : les penne autour, le poisson caché au milieu.','Elle presse elle-même un quartier de citron sur son assiette.','Elle peut effeuiller le persil pour les grands.'],
  dessert:['Clémentines du marché','Des quartiers pour tous, coupés en morceaux pour la petite. Un carré de chocolat noir pour les grands.'],
@@ -388,11 +390,12 @@ const M=[
 {id:'mardi',day:'Mardi',short:'Mar',c:'#f0761b',tag:'Récup et veille de run',run:true,
  title:'Riz sauté au poulet, carottes & brocoli, sauce orange-gingembre',
  sub:'Un wok de couleurs, une sauce acidulée et douce. Le soir où l\'on mange avec des baguettes, même à 4 ans.',
- time:'25 min',when:'Semaine',
+ time:'35 min',when:'Semaine',
  why:'<b>Run ce midi, run demain.</b> Le poulet apporte les protéines qui réparent, le riz recharge pour mercredi, l\'orange et le brocoli donnent de la vitamine C.',
  plate:{seed:23,base:'#fff3dc',food:[{k:'dot',n:60,s:2.6,c:'#fffdf7'},{k:'chunk',n:9,s:8,c:'#e0a868'},{k:'ring',n:10,s:5,c:'#ff8a2a',c2:'#ffb15e'},{k:'tree',n:7,s:7,c:'#2f8a3e'},{k:'dot',n:10,s:1.4,c:'#f4e2b8'}]},
- ing:[['250 g','riz basmati (cuit la veille, c\'est encore mieux)'],['400 g','filets de poulet'],['3','carottes'],['1','brocoli'],['1','orange'],['2 cm','de gingembre frais et 1 gousse d\'ail'],['2','œufs'],['1 c. à c.','de maïzena'],['2 c. à s.','de sauce soja et des graines de sésame (adultes)']],
- steps:['Lancez le riz si vous ne l\'avez pas cuit la veille.','Coupez les carottes en fines rondelles et le brocoli en petites fleurettes. Faites-les cuire 6 min à la vapeur.','Taillez le poulet en lanières et saisissez-le 5 min dans un filet d\'huile, à feu vif.','Mélangez le jus d\'orange, le gingembre râpé, l\'ail écrasé et la maïzena. Versez sur le poulet, ça nappe en 1 min.','Ajoutez légumes et riz, faites sauter 2 min. Poussez sur le côté, brouillez les œufs et mélangez. Servez les filles, puis ajoutez soja et sésame pour les adultes.'],
+ ing:[["400 g", "riz basmati"], ["700 g", "filets de poulet"], ["5", "carottes"], ["2", "brocolis"], ["2", "oranges (environ 20 cl de jus)"], ["3 cm", "de gingembre frais et 2 gousses d'ail"], ["4", "œufs"], ["2 c. à c.", "de maïzena"], ["2 c. à s.", "d'huile neutre (tournesol ou colza)"], ["3 c. à s.", "de sauce soja et 2 de graines de sésame (adultes)"]],
+ steps:["Le riz. Rincez-le dans une passoire sous l'eau froide jusqu'à ce que l'eau soit claire. Mettez-le dans une casserole avec 60 cl d'eau. Portez à ébullition, couvrez, baissez à feu très doux et comptez 12 min. Coupez le feu et laissez-le gonfler 5 min sans ouvrir. Astuce : si vous le cuisez la veille, il sautera encore mieux.", "Les légumes. Épluchez les carottes et coupez-les en rondelles fines de 3 mm. Détaillez les brocolis en petites fleurettes de la taille d'une bouchée. Faites-les cuire ensemble 6 min à la vapeur, ou 4 min dans l'eau bouillante. Ils doivent rester un peu fermes. Égouttez.", "La sauce. Dans un bol, mélangez le jus des oranges, le gingembre râpé, l'ail écrasé et la maïzena. Fouettez à la fourchette pour qu'il ne reste aucun grumeau. Pas de sauce soja à cette étape.", "Le poulet. Coupez-le en lanières de 1 cm. Faites chauffer 1 c. à s. d'huile dans un wok ou une grande poêle, à feu vif. Faites-y dorer le poulet 5 à 6 min en remuant, jusqu'à ce qu'il ne soit plus rosé au centre.", "Versez la sauce sur le poulet et remuez 1 min : elle épaissit et devient brillante. Ajoutez les légumes et le riz, puis mélangez 2 min à feu vif.", "Les œufs. Poussez tout le contenu du wok sur un côté. Versez 1 c. à s. d'huile dans l'espace libre et cassez-y les œufs. Brouillez-les à la spatule pendant 1 min, puis mélangez-les au reste.", "Servez les filles et mettez 2 parts en boîte pour les midis. Ajoutez ensuite la sauce soja et le sésame dans le wok pour les adultes, mélangez et servez."],
+ lunch:"Bon chaud (2 min au micro-ondes, couvert) ou froid. Mettez les boîtes au frigo dès la fin du repas et mangez-les le lendemain : le riz cuit ne se garde pas plus de 24 h.",
  baby:['Poulet en lanières fines et tendres, ou effiloché.','Fleurettes de brocoli bien fondantes, parfaites à tenir.','Pas de sauce soja, trop salée. La sauce à l\'orange suffit.'],
  kid:['Les fleurettes deviennent des « petits arbres » à croquer.','Elle mélange la sauce orange dans le bol avant la cuisson.','Des baguettes d\'apprentissage, et le dîner devient un jeu.'],
  dessert:['Kiwis à la cuillère','Coupés en deux, on mange à la petite cuillère. Encore de la vitamine C.'],
@@ -401,11 +404,12 @@ const M=[
 {id:'mercredi',day:'Mercredi',short:'Mer',c:'#e2a400',tag:'Récup et veille de run',run:true,
  title:'Dahl de lentilles corail, patate douce & épinards',
  sub:'Un plat doré qui réchauffe, au lait de coco et aux épices douces. Il fait un repas complet avec du riz ou du pain.',
- time:'30 min',when:'Semaine',
+ time:'35 min',when:'Semaine',
  why:'<b>Run ce midi, run demain.</b> Les lentilles apportent fer et protéines, la patate douce des glucides. Le citron vert aide à absorber le fer, utile quand on reprend la course.',
  plate:{seed:37,base:'#f6b73c',half:'#fffaf0',food:[{k:'dot',n:28,s:3,c:'#e88a1a',r:60},{k:'chunk',n:9,s:7,c:'#f07b22'},{k:'leaf',n:9,s:8,c:'#2e7d3a'},{k:'dot',n:5,s:4,c:'#ffffff'},{k:'leaf',n:6,s:4,c:'#6fbf4a'}]},
- ing:[['250 g','lentilles corail'],['1','grosse patate douce (ou ½ butternut)'],['1','oignon, 1 gousse d\'ail, 2 cm de gingembre'],['1 c. à s.','de curry doux'],['40 cl','de lait de coco'],['60 cl','d\'eau'],['2 poignées','d\'épinards frais ou surgelés'],['200 g','riz basmati ou pains naan'],['1','citron vert, coriandre, yaourt nature']],
- steps:['Faites fondre l\'oignon émincé 5 min dans un filet d\'huile, ajoutez l\'ail, le gingembre et le curry, 1 min.','Ajoutez la patate douce en petits dés, les lentilles rincées, l\'eau et le lait de coco. Laissez mijoter 20 min en remuant de temps en temps.','Pendant ce temps, faites cuire le riz.','Ajoutez les épinards 2 min avant la fin. Le dahl doit être épais et crémeux.','Servez les filles, puis ajoutez sel, une pointe de piment, le jus du citron vert et la coriandre pour les adultes. Une cuillère de yaourt sur le dessus.'],
+ ing:[["400 g", "lentilles corail"], ["2", "patates douces (ou 1 butternut)"], ["2", "oignons, 2 gousses d'ail, 3 cm de gingembre"], ["1,5 c. à s.", "de curry doux"], ["2 boîtes", "de lait de coco (2 × 40 cl)"], ["80 cl", "d'eau"], ["200 g", "épinards frais ou surgelés"], ["300 g", "riz basmati ou 6 pains naan"], ["2", "citrons verts, coriandre, yaourt nature"]],
+ steps:["Préparez tout avant d'allumer le feu. Épluchez et émincez les oignons, écrasez l'ail, râpez le gingembre. Épluchez les patates douces et coupez-les en dés de 1,5 cm. Rincez les lentilles dans une passoire jusqu'à ce que l'eau soit claire.", "Dans une grande cocotte, faites chauffer 2 c. à s. d'huile à feu moyen. Faites fondre les oignons 5 min en remuant, sans les laisser dorer. Ajoutez l'ail, le gingembre et le curry, et remuez 1 min : ça doit sentir bon, sans brûler.", "Ajoutez les patates douces, les lentilles, le lait de coco et l'eau. Portez à petits bouillons, puis baissez à feu doux. Laissez cuire 20 min sans couvercle, en remuant toutes les 5 min, car les lentilles attachent vite au fond.", "Pendant ce temps, faites cuire le riz comme mardi, ou réchauffez les naans 5 min au four.", "Le dahl est prêt quand les lentilles se sont défaites et que la patate douce s'écrase à la fourchette. Ajoutez les épinards et remuez 2 min jusqu'à ce qu'ils fondent. Si c'est trop épais, ajoutez un verre d'eau.", "Servez les filles et mettez 2 parts en boîte pour les midis. Pour les adultes, ajoutez sel, une pincée de piment, le jus d'un citron vert, de la coriandre et une cuillère de yaourt."],
+ lunch:"Encore meilleur le lendemain. 3 jours au frigo, et il se congèle très bien. Ajoutez un peu d'eau en le réchauffant.",
  baby:['La texture idéale : épais, fondant, à la cuillère ou sur un bout de pain.','Le curry doux ne pique pas, on le garde, sans sel ajouté.','Une portion de dahl remplace la viande du jour.'],
  kid:['C\'est la « soupe dorée à tremper », avec des bâtonnets de naan.','Elle verse les lentilles et le lait de coco dans la cocotte.','Une cuillère de yaourt dessus, elle dessine un soleil.'],
  dessert:['Yaourt nature, poire & cannelle','Des dés de poire bien mûre sur un yaourt nature, une pincée de cannelle.'],
@@ -414,11 +418,12 @@ const M=[
 {id:'jeudi',day:'Jeudi',short:'Jeu',c:'#d6336c',tag:'Récup, repos demain',run:true,
  title:'Frittata pommes de terre, épinards & chèvre, salade de mâche-betterave',
  sub:'Une grosse omelette moelleuse qui se coupe en parts comme un gâteau, avec une salade rose et verte.',
- time:'30 min',when:'Semaine',
+ time:'40 min dont 25 au four',when:'Semaine',
  why:'<b>Troisième run en trois jours.</b> Les œufs donnent des protéines complètes, les pommes de terre rechargent. Le dîner reste léger : demain, c\'est repos.',
  plate:{seed:53,base:'#f7d774',half:'#7cbf5a',food:[{k:'chunk',n:10,s:7,c:'#f4c95d',r:52},{k:'leaf',n:12,s:7,c:'#2e7d3a',r:58},{k:'dot',n:8,s:5,c:'#fffaf2',r:50},{k:'chunk',n:6,s:6,c:'#b3264f'}]},
- ing:[['8','œufs'],['500 g','pommes de terre'],['1','oignon'],['100 g','épinards'],['100 g','bûche de chèvre'],['2 c. à s.','de lait'],['150 g','mâche'],['2','betteraves cuites'],['1 poignée','de noix, moutarde, huile, vinaigre']],
- steps:['Allumez le grill du four. Coupez les pommes de terre en petits dés et faites-les cuire 10 min à la vapeur.','Faites revenir l\'oignon émincé 5 min dans une grande poêle allant au four. Ajoutez les pommes de terre et les épinards, 2 min.','Battez les œufs avec le lait. Versez dans la poêle et répartissez le chèvre en rondelles.','Laissez prendre 8 min à feu doux, puis 4 à 5 min sous le grill, jusqu\'à ce que le centre soit bien pris.','Pendant la cuisson, préparez la salade : mâche, dés de betterave, noix concassées, vinaigrette à la moutarde.'],
+ ing:[["12", "œufs"], ["800 g", "pommes de terre"], ["2", "oignons"], ["150 g", "épinards"], ["150 g", "bûche de chèvre"], ["4 c. à s.", "de lait"], ["250 g", "mâche"], ["3", "betteraves cuites"], ["1 poignée", "de noix"], ["", "vinaigrette : 1 c. à c. de moutarde, 1 c. à s. de vinaigre, 3 c. à s. d'huile"]],
+ steps:["Préchauffez le four à 180 °C. Huilez un grand plat à gratin (environ 30 × 20 cm) ou tapissez-le de papier cuisson.", "Épluchez les pommes de terre et coupez-les en dés de 1,5 cm. Faites-les cuire 10 min à la vapeur ou 8 min dans l'eau bouillante salée. La pointe d'un couteau doit entrer facilement. Égouttez.", "Pendant ce temps, émincez les oignons et faites-les revenir 5 min dans une poêle avec 1 c. à s. d'huile, à feu moyen. Ajoutez les épinards et laissez-les fondre 2 min.", "Dans un grand saladier, battez les œufs et le lait à la fourchette. Ajoutez les pommes de terre, les oignons et les épinards, mélangez, puis versez le tout dans le plat. Répartissez le chèvre en rondelles sur le dessus.", "Enfournez pour 25 à 30 min. C'est cuit quand le dessus est doré et que le centre ne tremble plus quand on secoue le plat. Une lame plantée au milieu doit ressortir sans œuf liquide.", "Pendant la cuisson, préparez la salade. Dans le saladier, mélangez la moutarde, le vinaigre et une pincée de sel, puis ajoutez l'huile en fouettant. Ajoutez les betteraves en dés et posez la mâche lavée par-dessus, sans mélanger. Mélangez au moment de servir et parsemez de noix concassées pour les adultes."],
+ lunch:"Froide ou tiède, en parts dans une boîte. Gardez la salade à part et ajoutez la vinaigrette au dernier moment. 2 jours au frigo.",
  baby:['Bâtonnets de frittata bien cuite : l\'œuf ne doit jamais être coulant à cet âge.','Un peu de chèvre seulement, il est salé.','Dés de betterave fondants. Pas de noix entières, ni pour elle ni pour sa sœur.'],
  kid:['Elle coupe sa part de « gâteau d\'omelette » toute seule.','Elle casse les œufs et les bat à la fourchette.','La betterave rend sa salade rose, effet garanti.'],
  dessert:['Pommes au four à la cannelle','Glissées dans le four en même temps que la frittata, 25 min, avec une noisette de beurre.'],
@@ -430,8 +435,9 @@ const M=[
  time:'1 h',when:'Week-end',
  why:'<b>Demain, la sortie longue.</b> Une belle assiette de riz et de potimarron pour faire le plein de glucides, sans trop de gras le soir pour bien dormir.',
  plate:{seed:71,base:'#f7a64a',food:[{k:'dot',n:70,s:2.8,c:'#fbd59a'},{k:'chunk',n:10,s:7,c:'#e8590c'},{k:'leaf',n:6,s:9,c:'#5e8f5a'},{k:'dot',n:12,s:2.4,c:'#9a6331'},{k:'dot',n:10,s:2,c:'#fff7e0'}]},
- ing:[['1','potimarron d\'environ 1 kg'],['300 g','riz arborio'],['1','échalote'],['1,2 l','bouillon de légumes chaud (peu salé)'],['50 g','parmesan'],['30 g','beurre et 1 c. à s. d\'huile d\'olive'],['8','feuilles de sauge'],['40 g','noisettes'],['','poivre, sel (adultes)']],
- steps:['Four à 200 °C. Lavez le potimarron (sa peau se mange), coupez la moitié en dés, huilez et rôtissez 25 min.','Râpez l\'autre moitié. Faites fondre l\'échalote dans l\'huile, ajoutez le riz et remuez 2 min jusqu\'à ce qu\'il soit nacré.','Ajoutez le potimarron râpé, puis le bouillon louche par louche pendant 18 min, en remuant. On attend que le riz ait bu avant la louche suivante.','Faites griller les noisettes à sec, puis concassez-les. Faites frire la sauge 1 min dans une noisette de beurre.','Hors du feu, ajoutez le reste du beurre et le parmesan. Servez avec les dés rôtis, la sauge et les noisettes.'],
+ ing:[["1", "grand potimarron d'environ 1,5 kg"], ["500 g", "riz arborio (spécial risotto)"], ["2", "échalotes"], ["2 l", "bouillon de légumes peu salé"], ["80 g", "parmesan"], ["50 g", "beurre et 2 c. à s. d'huile d'olive"], ["12", "feuilles de sauge"], ["60 g", "noisettes"], ["", "poivre, sel (adultes)"]],
+ steps:["Préchauffez le four à 200 °C. Lavez le potimarron (sa peau se mange, inutile de l'éplucher), coupez-le en deux et retirez les graines à la cuillère. Coupez une moitié en dés de 2 cm, mélangez-les avec 1 c. à s. d'huile sur une plaque et enfournez 25 min en les retournant à mi-cuisson. Râpez l'autre moitié avec le côté gros trous de la râpe.", "Faites chauffer le bouillon dans une casserole et gardez-le frémissant à côté : il doit être chaud quand vous l'ajoutez.", "Dans une grande sauteuse à bord haut, faites fondre les échalotes émincées dans 1 c. à s. d'huile, 3 min à feu moyen. Ajoutez le riz sans le rincer et remuez 2 min, jusqu'à ce que les bords des grains deviennent translucides.", "Ajoutez le potimarron râpé et une louche de bouillon. Remuez jusqu'à ce que le riz ait presque tout absorbé, puis ajoutez la louche suivante. Continuez ainsi pendant 18 à 20 min, à feu moyen. C'est prêt quand le riz est tendre avec un petit cœur encore ferme, et que le risotto s'étale doucement dans l'assiette.", "Pendant ce temps, faites griller les noisettes 4 min à sec dans une poêle, puis concassez-les au couteau. Dans la même poêle, faites chauffer 10 g de beurre et faites frire les feuilles de sauge 1 min : elles deviennent croustillantes.", "Hors du feu, ajoutez le reste du beurre et le parmesan râpé, couvrez et attendez 2 min. Servez avec les dés de potimarron rôtis, la sauge et les noisettes."],
+ lunch:"Le risotto épaissit au frigo. Réchauffez-le avec un peu d'eau, ou faites-en des galettes : une grosse cuillère de risotto froid aplatie, 3 min par face à la poêle. 2 jours au frigo.",
  baby:['Sa part est prise avant le parmesan, ou avec une toute petite pincée.','Dés de potimarron rôti en finger food, ils fondent en bouche.','Noisettes en poudre fine uniquement.'],
  kid:['C\'est le « risotto citrouille ». Elle verse les louches de bouillon (avec un adulte) et compte jusqu\'à dix en remuant.','Elle saupoudre elle-même le parmesan.','Ses noisettes sont réduites en poudre au pilon, comme du sable.'],
  dessert:['Crumble pomme-poire à l\'avoine','4 pommes et 2 poires en dés, 60 g de farine, 60 g de flocons d\'avoine, 60 g de beurre, 40 g de cassonade, cannelle. 30 min à 180 °C. La grande malaxe la pâte à crumble.'],
@@ -443,8 +449,9 @@ const M=[
  time:'3 h dont 30 min actives',when:'Week-end',
  why:'<b>Après la sortie longue.</b> Le bœuf apporte protéines et fer, la purée recharge les réserves, les carottes la vitamine A. On en fait assez pour congeler une part.',
  plate:{seed:89,base:'#7a2e22',half:'#fbf3e2',food:[{k:'chunk',n:7,s:11,c:'#5a2018',r:50},{k:'ring',n:11,s:6,c:'#f07b22',c2:'#ff9a44',r:56},{k:'leaf',n:5,s:6,c:'#3f7d3a'},{k:'dot',n:5,s:3,c:'#ffb35c',r:40}]},
- ing:[['1 kg','bœuf à braiser (paleron ou joue)'],['1 kg','carottes'],['2','oignons et 2 gousses d\'ail'],['1','orange bio'],['1','bouquet garni'],['1 c. à s.','de concentré de tomate et 1 de farine'],['75 cl','bouillon de bœuf peu salé'],['600 g','pommes de terre et 3 panais'],['15 cl','lait, 30 g beurre, muscade']],
- steps:['Coupez le bœuf en gros cubes et faites-le dorer en plusieurs fois dans une cocotte huilée. Réservez.','Faites fondre les oignons, ajoutez l\'ail, la farine et le concentré de tomate, 1 min.','Remettez la viande, versez le bouillon, ajoutez 2 rubans de zeste d\'orange et le bouquet garni. Couvrez et laissez mijoter 2 h 30 à feu très doux.','Au bout d\'1 h 15, ajoutez les carottes en rondelles épaisses et le jus de l\'orange.','30 min avant de servir, cuisez pommes de terre et panais à l\'eau, écrasez avec le lait chaud, le beurre et la muscade. Ne salez pas la cocotte : on sale à table.'],
+ ing:[["1,6 kg", "bœuf à braiser (paleron ou joue)"], ["1,5 kg", "carottes"], ["3", "oignons et 3 gousses d'ail"], ["2", "oranges bio"], ["1", "bouquet garni"], ["2 c. à s.", "de concentré de tomate et 2 de farine"], ["1,2 l", "bouillon de bœuf peu salé"], ["1 kg", "pommes de terre et 5 panais"], ["25 cl", "lait, 50 g beurre, muscade"]],
+ steps:["Coupez le bœuf en cubes de 4 cm et séchez-les avec du papier absorbant : ils doreront mieux. Épluchez et émincez les oignons, écrasez l'ail.", "Dans une grande cocotte en fonte, faites chauffer 2 c. à s. d'huile à feu vif. Faites dorer la viande en 3 fois, sans entasser les morceaux, 3 à 4 min par fournée en les retournant. Réservez-la dans un plat.", "Baissez à feu moyen. Faites fondre les oignons 5 min dans la cocotte en grattant les sucs collés au fond. Ajoutez l'ail, la farine et le concentré de tomate, et remuez 1 min.", "Remettez la viande et son jus, puis versez le bouillon : la viande doit être presque couverte. Ajoutez 3 rubans de zeste d'orange (prélevés à l'économe) et le bouquet garni. Portez à frémissement, couvrez et laissez cuire 2 h 30 à feu très doux, ou au four à 150 °C. Il ne doit y avoir que quelques petites bulles.", "Au bout de 1 h 15, épluchez les carottes, coupez-les en rondelles de 1 cm et ajoutez-les avec le jus des oranges. Remuez et recouvrez.", "30 min avant la fin, préparez la purée. Épluchez les pommes de terre et les panais, coupez-les en morceaux de même taille et faites-les cuire 20 min dans l'eau salée. Égouttez et écrasez au presse-purée avec le lait chaud et le beurre. Ajoutez la muscade seulement pour les adultes.", "La viande est prête quand elle se coupe à la cuillère. Retirez le bouquet garni et les zestes. Ne salez pas la cocotte : chaque adulte sale son assiette."],
+ lunch:"Encore meilleur réchauffé. 3 jours au frigo. Congelez une boîte pour le vendredi des restes.",
  baby:['Environ 20 g de bœuf effiloché à la fourchette, très tendre.','Carottes fondantes coupées en bâtonnets.','Purée nature, avant le sel et la muscade.'],
  kid:['La « purée volcan » : un cratère au milieu, la sauce coule dedans.','Elle épluche les carottes avec l\'économe et les compte.','Elle met la table du dimanche, avec une serviette pliée.'],
  dessert:['Poires pochées à l\'orange & chocolat','4 poires pochées 20 min dans le jus de 2 oranges, un peu d\'eau et 2 c. à s. de sucre. Un filet de chocolat noir fondu (50 g) pour finir.'],
@@ -479,7 +486,7 @@ document.getElementById('recipes').innerHTML=M.map(m=>`<article class="recipe" i
    <div class="kicker">${m.day} · ${m.when} <span class="tag">${m.run?SHOE:''}${m.tag}</span></div>
    <h2>${m.title}</h2>
    <p class="sub">${m.sub}</p>
-   <div class="meta"><span class="chip">${m.time}</span><span class="chip">2 adultes + 2 enfants</span><button type="button" class="star" data-fav="${m.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg><span>Coup de cœur</span></button></div>
+   <div class="meta"><span class="chip">${m.time}</span><span class="chip">4 adultes + 2 enfants</span><button type="button" class="star" data-fav="${m.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg><span>Coup de cœur</span></button></div>
   </div>
   <div class="plate">${plate(m.plate,'100%')}</div>
  </div></div>
@@ -494,19 +501,20 @@ document.getElementById('recipes').innerHTML=M.map(m=>`<article class="recipe" i
    <div class="kid"><h3>${GIRL}Pour la grande, 4 ans</h3><ul>${m.kid.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   </div>
   <div class="dessert">${bowl(m.bowl,54)}<p><b>Dessert : ${m.dessert[0]}.</b> ${m.dessert[1]}</p></div>
+  <div class="lunch"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="16" width="38" height="24" rx="5" fill="#fff" stroke="#15152a" stroke-width="3"/><rect x="3" y="11" width="42" height="8" rx="3" fill="#0078bf" stroke="#15152a" stroke-width="3"/><path d="M12 27h10M12 32h16" stroke="#15152a" stroke-width="3" stroke-linecap="round"/></svg><p><b>Pour les midis.</b> ${m.lunch}</p></div>
  </div></div>
 </article>`).join('');
 
 /* shopping list */
 const S=[
- ['Maraîcher','#00a95c',[['Poireaux','3'],['Carottes','1,3 kg'],['Brocoli','1'],['Patate douce','1 grosse'],['Potimarron','1 (1 kg)'],['Panais','3'],['Pommes de terre','1,1 kg'],['Oignons','4'],['Échalote','1'],['Ail','1 tête'],['Gingembre frais','1 morceau'],['Épinards','200 g'],['Mâche','150 g'],['Betteraves cuites','2'],['Persil plat, coriandre, sauge','1 bouquet de chaque']]],
- ['Fruits','#ff6c2f',[['Clémentines','1 kg'],['Oranges','4'],['Citron jaune bio','1'],['Citron vert','1'],['Kiwis','4'],['Poires','7'],['Pommes','8']]],
- ['Poissonnier','#0078bf',[['Filet de lieu ou cabillaud','400 g']]],
- ['Boucher et volailler','#765ba7',[['Filets de poulet','400 g'],['Bœuf à braiser (paleron ou joue)','1 kg']]],
- ['Crèmerie et fromager','#ffe800',[['Œufs','10'],['Beurre','250 g'],['Lait','50 cl'],['Crème fraîche légère','15 cl'],['Yaourts nature','4'],['Bûche de chèvre','100 g'],['Parmesan','50 g']]],
- ['Épicerie','#ff48b0',[['Penne complètes','300 g'],['Riz basmati','450 g'],['Riz arborio','300 g'],['Lentilles corail','250 g'],['Lait de coco','40 cl'],['Pains naan ou pain de campagne','1'],['Bouillon de légumes et de bœuf peu salés','2'],['Noisettes','40 g'],['Noix','1 poignée'],['Flocons d\'avoine','60 g'],['Chocolat noir','1 tablette'],['Curry doux, cannelle, muscade','à vérifier'],['Sauce soja, sésame, maïzena','à vérifier'],['Concentré de tomate, farine, cassonade','à vérifier'],['Bouquet garni','1']]]
+ ['Maraîcher','#00a95c',[['Poireaux','5'],['Carottes','2 kg'],['Brocolis','2'],['Patates douces','2'],['Potimarron','1 grand (1,5 kg)'],['Panais','5'],['Pommes de terre','1,8 kg'],['Oignons','7'],['Échalotes','2'],['Ail','1 tête'],['Gingembre frais','1 morceau de 6 cm'],['Épinards','350 g'],['Mâche','250 g'],['Betteraves cuites','3'],['Persil plat, coriandre, sauge','1 bouquet de chaque']]],
+ ['Fruits','#ff6c2f',[['Clémentines','1,5 kg'],['Oranges','6'],['Citrons jaunes bio','2'],['Citrons verts','2'],['Kiwis','6'],['Poires','7'],['Pommes','8']]],
+ ['Poissonnier','#0078bf',[['Filet de lieu ou cabillaud','700 g']]],
+ ['Boucher et volailler','#765ba7',[['Filets de poulet','700 g'],['Bœuf à braiser (paleron ou joue)','1,6 kg']]],
+ ['Crèmerie et fromager','#ffe800',[['Œufs','18'],['Beurre','250 g'],['Lait','50 cl'],['Crème fraîche légère','25 cl'],['Yaourts nature','6'],['Bûche de chèvre','150 g'],['Parmesan','80 g']]],
+ ['Épicerie','#ff48b0',[['Penne complètes','500 g'],['Riz basmati','700 g'],['Riz arborio','500 g'],['Lentilles corail','400 g'],['Lait de coco','2 boîtes de 40 cl'],['Pains naan ou pain de campagne','6 naans ou 1 pain'],['Bouillon de légumes et de bœuf peu salés','2'],['Noisettes','60 g'],['Noix','1 poignée'],['Flocons d\'avoine','60 g'],['Chocolat noir','1 tablette'],['Curry doux, cannelle, muscade','à vérifier'],['Sauce soja, sésame, maïzena','à vérifier'],['Concentré de tomate, farine, cassonade','à vérifier'],['Bouquet garni','1']]]
 ];
-const KEY='diners-hiver-courses-v1';
+const KEY='diners-hiver-courses-v2';
 let done={};
 try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){done={}}
 const shop=document.getElementById('shop'),count=document.getElementById('count');
