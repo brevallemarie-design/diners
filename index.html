@@ -229,6 +229,47 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
 .fav-card .pl{width:64px;flex:none}
 .empty{border:3px dashed var(--ink);border-radius:10px;padding:18px;margin-top:20px;max-width:640px}
 .lunch{margin-top:16px;border:3px solid var(--ink);border-radius:10px;padding:14px 18px;background:var(--card);display:flex;gap:14px;align-items:center;box-shadow:6px 6px 0 #0078bf}.lunch svg{flex:none;width:48px;height:48px}.lunch p{margin:0}
+.vote{background:#15152a;color:#fff}
+.vote .lead2{margin-top:10px;max-width:46em}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.who button{background:#fff;color:#15152a;border:2px solid #fff}
+.who button[aria-pressed=true]{background:#ffe800;border-color:#ffe800;box-shadow:3px 3px 0 #ff48b0}
+.vstat{margin-top:12px;font-weight:800;color:#ffe800}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:22px}
+.vc{background:#fff;color:#15152a;border:3px solid #fff;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--c)}
+.vc .top{display:flex;gap:12px;align-items:center}
+.vc .pl{width:76px;flex:none}
+.vc h3{font-size:17px;line-height:1.15;margin:0}
+.vc .m{font-size:14px;color:#4a4a63}
+.vc .badges{display:flex;flex-wrap:wrap;gap:6px}
+.vc .b{font-size:13px;font-weight:800;border:2px solid #15152a;border-radius:6px;padding:2px 8px}
+.vc .b.done{background:#15152a;color:#ffe800}
+.vc .others{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+.vc .others span{border-radius:6px;padding:2px 8px;background:#f1eee6}
+.vc .others span.y{background:#00a95c;color:#fff}.vc .others span.n{background:#f15060;color:#fff}
+.vc .act{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.vc .act button{background:#fff;color:#15152a;padding:10px 8px;font-size:15px}
+.vc .act button.yes[aria-pressed=true]{background:#00a95c;color:#fff}
+.vc .act button.no[aria-pressed=true]{background:#f15060;color:#fff}
+.vc .act button.see{background:#ffe800}
+.res{margin-top:32px;background:#fff;color:#15152a;border-radius:10px;border:3px solid #fff;padding:18px}
+.res h3{font-size:22px}
+.res ol{list-style:none;padding:0;margin:12px 0 0}
+.res li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dotted #15152a}
+.res input[type=checkbox]{width:24px;height:24px;accent-color:#ff48b0}
+.res .sc{font-weight:800;white-space:nowrap}
+.res select{font:600 16px 'Work Sans',sans-serif;min-height:44px;border:2px solid #15152a;border-radius:8px;padding:6px;background:#fff;color:#15152a}
+.res .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.res .ok{background:#ff48b0;color:#15152a;box-shadow:3px 3px 0 #15152a}
+.res .ok:disabled{opacity:.45;cursor:not-allowed}
+.msg{font-weight:800}
+.hist{background:var(--bg)}
+.hweek{border:3px solid var(--ink);border-radius:10px;padding:14px 18px;margin-top:16px;background:var(--card)}
+.hweek h3{font-size:18px}
+.hweek ul{margin:8px 0 0;padding-left:20px}
+dialog#detail{padding:0;border:3px solid #15152a;border-radius:10px;width:min(980px,96vw);max-height:92vh;background:var(--bg);color:var(--ink)}
+dialog#detail::backdrop{background:rgba(0,0,0,.5)}
+dialog#detail .close{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:8px;background:var(--bg);border-bottom:3px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -249,10 +290,10 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
   <div class="wrap">
     <div>
       <h1>Nos dîners d'hiver</h1>
-      <p class="lead">Six dîners de janvier pour toute la famille, pensés autour du marché d'hiver et de la reprise du run. Les soirs de semaine se font en 20 à 30 minutes, le week-end on prend le temps de mijoter.</p>
+      <p class="lead">Chaque semaine, 12 dîners de saison sont proposés. Papa et Maman votent, on garde 7 menus, et la liste du marché se fait toute seule.</p>
       <div class="facts">
-        <span class="chip">4 soirs de semaine</span>
-        <span class="chip">2 dîners de week-end</span>
+        <span class="chip">12 menus proposés</span>
+        <span class="chip">7 retenus</span>
         <span class="chip">Restes pour 2 midis</span>
         <span class="chip">Run mar, mer, jeu, dim</span>
       </div>
@@ -262,9 +303,25 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
 </header>
 
 
+<section class="vote band" id="voter" aria-labelledby="vt">
+  <div class="wrap">
+    <h2 id="vt">Voter les menus</h2>
+    <p class="lead2" id="vweek">Chargement des menus proposés…</p>
+    <div class="who" role="group" aria-label="Qui vote ?"><span>Je vote en tant que</span><button type="button" data-who="papa" aria-pressed="false">Papa</button><button type="button" data-who="maman" aria-pressed="false">Maman</button></div>
+    <p class="vstat" id="vstat"></p>
+    <div class="vgrid" id="vgrid"></div>
+    <div class="res" id="res" hidden>
+      <h3>Les 7 menus de la semaine</h3>
+      <p style="margin:8px 0 0">Classés par envie. Les 7 premiers sont cochés : ajustez si besoin, choisissez le jour, puis validez. Les menus validés passent dans « Ma semaine » et dans « Déjà faits ».</p>
+      <ol id="rank"></ol>
+      <div class="bar"><span class="msg" id="rmsg"></span><button type="button" class="ok" id="validate">Valider la semaine</button></div>
+    </div>
+  </div>
+</section>
+
 <section class="week band dots" id="semaine" aria-labelledby="wk">
   <div class="wrap">
-    <h2 id="wk">Menu semaine</h2>
+    <h2 id="wk">Ma semaine</h2>
     <p style="margin-top:10px;max-width:46em">Tous les dîners d'un coup d'œil. La veille d'un run, on fait le plein de féculents ; le soir d'un run, on récupère avec protéines et féculents. Touchez un jour pour ouvrir sa recette.</p>
     <div class="sum" id="sum"></div>
   </div>
@@ -280,6 +337,15 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
 
 
 <main id="recipes"></main>
+
+<section class="hist band" id="historique" aria-labelledby="hs">
+  <div class="wrap">
+    <h2 id="hs">Déjà faits</h2>
+    <p style="margin-top:10px;max-width:46em">Les menus déjà retenus, semaine par semaine. Ils sont signalés dans les prochaines propositions.</p>
+    <div id="histlist"></div>
+  </div>
+</section>
+<dialog id="detail" aria-label="Recette"><div class="close"><button type="button" id="dclose">Fermer</button></div><div id="dbody"></div></dialog>
 
 <section class="friday band" id="vendredi">
   <div class="wrap">
@@ -334,6 +400,8 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
 
 <footer>Livret de dîners d'hiver · janvier · quantités pour 4 adultes et 2 enfants : le dîner et 2 parts pour les midis</footer>
 
+<script src="config.js"></script>
+<script src="supabase.js"></script>
 <script>
 {
 const SHOE='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21c0-4 1-9 3-12l5 2c1 2 3 3 6 3l8 3c3 1 4 3 4 5v1H3z" fill="currentColor"/><path d="M3 24h26v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="currentColor" opacity=".55"/></svg>';
@@ -372,7 +440,7 @@ const BABY='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" 
 const GIRL='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#ffe2a8"/><circle cx="9" cy="22" r="6" fill="#7a4a2a"/><circle cx="39" cy="22" r="6" fill="#7a4a2a"/><circle cx="24" cy="26" r="13" fill="#ffe8cf"/><path d="M11 22q2-12 13-12t13 12q-6-6-13-4t-13 4z" fill="#7a4a2a"/><circle cx="19.5" cy="26" r="1.8" fill="#3a2a22"/><circle cx="28.5" cy="26" r="1.8" fill="#3a2a22"/><path d="M20 31q4 4 8 0" stroke="#3a2a22" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="15.5" cy="30" r="2.2" fill="#ffb3c4"/><circle cx="32.5" cy="30" r="2.2" fill="#ffb3c4"/></svg>';
 
 const C2={lundi:'#00a95c',mardi:'#ff6c2f',mercredi:'#ffe800',jeudi:'#ff48b0',samedi:'#f15060',dimanche:'#765ba7'};
-const M=[
+let M=[
 {id:'lundi',day:'Lundi',short:'Lun',c:'#2e8b57',tag:'Veille de run',
  title:'Penne aux poireaux fondants & lieu au citron',
  sub:'Des poireaux tout doux, du poisson qui s\'effeuille et des pâtes complètes. Le plat qui fait dire « encore » aux enfants.',
@@ -462,36 +530,39 @@ M.forEach(m=>m.c=C2[m.id]);
 /* hero plate */
 document.getElementById('heroPlate').innerHTML=plate(M[4].plate,'100%');
 
-/* week strip */
-const week=[M[0],M[1],M[2],M[3],{id:'vendredi',day:'Vendredi',short:'Ven',tag:'Repos',off:true},M[4],M[5]];
+const S0=[
+ ['Maraîcher','#00a95c',[['Poireaux','5'],['Carottes','2 kg'],['Brocolis','2'],['Patates douces','2'],['Potimarron','1 grand (1,5 kg)'],['Panais','5'],['Pommes de terre','1,8 kg'],['Oignons','7'],['Échalotes','2'],['Ail','1 tête'],['Gingembre frais','1 morceau de 6 cm'],['Épinards','350 g'],['Mâche','250 g'],['Betteraves cuites','3'],['Persil plat, coriandre, sauge','1 bouquet de chaque']]],
+ ['Fruits','#ff6c2f',[['Clémentines','1,5 kg'],['Oranges','6'],['Citrons jaunes bio','2'],['Citrons verts','2'],['Kiwis','6'],['Poires','7'],['Pommes','8']]],
+ ['Poissonnier','#0078bf',[['Filet de lieu ou cabillaud','700 g']]],
+ ['Boucher et volailler','#765ba7',[['Filets de poulet','700 g'],['Bœuf à braiser (paleron ou joue)','1,6 kg']]],
+ ['Crèmerie et fromager','#ffe800',[['Œufs','18'],['Beurre','250 g'],['Lait','50 cl'],['Crème fraîche légère','25 cl'],['Yaourts nature','6'],['Bûche de chèvre','150 g'],['Parmesan','80 g']]],
+ ['Épicerie','#ff48b0',[['Penne complètes','500 g'],['Riz basmati','700 g'],['Riz arborio','500 g'],['Lentilles corail','400 g'],['Lait de coco','2 boîtes de 40 cl'],['Pains naan ou pain de campagne','6 naans ou 1 pain'],['Bouillon de légumes et de bœuf peu salés','2'],['Noisettes','60 g'],['Noix','1 poignée'],['Flocons d\'avoine','60 g'],['Chocolat noir','1 tablette'],['Curry doux, cannelle, muscade','à vérifier'],['Sauce soja, sésame, maïzena','à vérifier'],['Concentré de tomate, farine, cassonade','à vérifier'],['Bouquet garni','1']]]
+];
+const DAYS=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const DAYN={lundi:'Lundi',mardi:'Mardi',mercredi:'Mercredi',jeudi:'Jeudi',vendredi:'Vendredi',samedi:'Samedi',dimanche:'Dimanche'};
 const runDays=['mardi','mercredi','jeudi','dimanche'];
-const KS={lundi:['pâtes en tronçons, poisson émietté','« nid de pâtes », citron à presser'],mardi:['poulet effiloché, brocoli fondant, sans soja','« petits arbres » et baguettes'],mercredi:['dahl épais tel quel','« soupe dorée » à tremper'],jeudi:['bâtonnets de frittata bien cuite','« gâteau d\'omelette »'],samedi:['sa part avant le parmesan, dés rôtis','« risotto citrouille », elle verse le bouillon'],dimanche:['bœuf effiloché, purée nature','« purée volcan »']};
+const PAL=['#00a95c','#ff6c2f','#ffe800','#ff48b0','#f15060','#765ba7','#0078bf'];
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 const FRI={seed:3,base:'#e9e1d8',food:[{k:'chunk',n:8,s:8,c:'#c9b9a8'},{k:'leaf',n:6,s:6,c:'#9bb58a'}]};
-document.getElementById('sum').innerHTML=week.map(d=>`<a class="row" data-row="${d.id}" href="#${d.id}" style="--c:${d.c||'#9a8b7d'}">
-  <div class="d"><b>${d.day}</b><svg class="rowstar" viewBox="0 0 24 24" aria-label="Coup de cœur"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg>${runDays.includes(d.id)?`<span class="tag">${SHOE}Run</span>`:`<span class="tag off">Pas de run</span>`}</div>
-  <div class="pl">${plate(d.plate||FRI,'100%')}</div>
-  <div class="t"><h3>${d.off?'Soir des restes':d.title}</h3><div class="m">${d.off?'Dahl ou bœuf-carottes congelés, soupe de frigo, pain et fromage':`${d.time} · ${d.tag} · dessert : ${d.dessert[0].toLowerCase()}`}</div></div>
-  <div class="k">${d.off?'<span>Repos pour tout le monde, on prépare la liste du marché.</span>':`<span><i>Petite :</i> ${KS[d.id][0]}</span><span><i>Grande :</i> ${KS[d.id][1]}</span>`}</div>
-</a>`).join('');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function dayTag(d){const i=DAYS.indexOf(d),run=runDays.includes(d),next=runDays.includes(DAYS[(i+1)%7]);return{run,tag:run&&next?'Récup et veille de run':run?'Récup':next?'Veille de run':'Pas de run'}}
+const BASE=M.map(m=>({...m,key:m.id}));
+const BASEWEEK={titre:'Semaine du 21 décembre',ids:BASE.map(m=>m.title)};
+/* turns a proposed recipe + chosen day into a page item */
+function asDay(rec,day){const t=dayTag(day);return{...rec,key:rec.id,id:day,day:DAYN[day],tag:t.tag,run:t.run,why:rec.why&&!rec.why.startsWith('<b>')?'<b>'+esc(t.tag)+'.</b> '+esc(rec.why):rec.why}}
 
-/* toc */
-const TOC=[['semaine','Menu semaine','#ffe800'],['favoris','Coups de cœur','#ff48b0'],...M.slice(0,4).map(m=>[m.id,m.day,m.c]),['vendredi','Vendredi','#ff48b0'],...M.slice(4).map(m=>[m.id,m.day,m.c]),['reperes','Règles d\'or','#0078bf'],['courses','Liste complète','#ffe800']];
-const toc=document.getElementById('toc');
-toc.innerHTML=TOC.map(([i,t,c])=>`<a href="#${i}" data-id="${i}" style="--c:${c}">${t}</a>`).join('');
-
-/* recipe pages */
-document.getElementById('recipes').innerHTML=M.map(m=>`<article class="recipe" id="${m.id}" style="--c:${m.c}">
+function art(m,anchor){return `<article class="recipe" ${anchor?`id="${m.id}"`:''} style="--c:${m.c}">
  <div class="rhead band dots"><div class="wrap">
   <div>
-   <div class="kicker">${m.day} · ${m.when} <span class="tag">${m.run?SHOE:''}${m.tag}</span></div>
+   <div class="kicker">${m.day?m.day+' · ':''}${m.when} ${m.tag?`<span class="tag">${m.run?SHOE:''}${m.tag}</span>`:''}</div>
    <h2>${m.title}</h2>
    <p class="sub">${m.sub}</p>
-   <div class="meta"><span class="chip">${m.time}</span><span class="chip">4 adultes + 2 enfants</span><button type="button" class="star" data-fav="${m.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg><span>Coup de cœur</span></button></div>
+   <div class="meta"><span class="chip">${m.time}</span><span class="chip">4 adultes + 2 enfants</span>${anchor?`<button type="button" class="star" data-fav="${m.key}" aria-pressed="false">${STAR}<span>Coup de cœur</span></button>`:''}</div>
   </div>
   <div class="plate">${plate(m.plate,'100%')}</div>
  </div></div>
  <div class="band"><div class="wrap">
-  <div class="why" style="color:inherit"><span style="color:${m.c}">${SHOE.replace('<svg','<svg width="40" height="40"')}</span><p>${m.why}</p></div>
+  <div class="why" style="color:inherit"><span>${SHOE.replace('<svg','<svg width="40" height="40"')}</span><p>${m.why||''}</p></div>
   <div class="cols">
    <div><h3>Au marché et au placard</h3><ul class="ing">${m.ing.map(([q,t])=>`<li><b>${q}</b><span>${t}</span></li>`).join('')}</ul></div>
    <div><h3>On cuisine</h3><ol class="steps">${m.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
@@ -500,29 +571,55 @@ document.getElementById('recipes').innerHTML=M.map(m=>`<article class="recipe" i
    <div class="kid"><h3>${BABY}Pour la petite, 1 an</h3><ul>${m.baby.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    <div class="kid"><h3>${GIRL}Pour la grande, 4 ans</h3><ul>${m.kid.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   </div>
-  <div class="dessert">${bowl(m.bowl,54)}<p><b>Dessert : ${m.dessert[0]}.</b> ${m.dessert[1]}</p></div>
-  <div class="lunch"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="16" width="38" height="24" rx="5" fill="#fff" stroke="#15152a" stroke-width="3"/><rect x="3" y="11" width="42" height="8" rx="3" fill="#0078bf" stroke="#15152a" stroke-width="3"/><path d="M12 27h10M12 32h16" stroke="#15152a" stroke-width="3" stroke-linecap="round"/></svg><p><b>Pour les midis.</b> ${m.lunch}</p></div>
+  <div class="dessert">${bowl(m.bowl||{top:'#ffe800'},54)}<p><b>Dessert : ${m.dessert[0]}.</b> ${m.dessert[1]}</p></div>
+  ${m.lunch?`<div class="lunch"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="16" width="38" height="24" rx="5" fill="#fff" stroke="#15152a" stroke-width="3"/><rect x="3" y="11" width="42" height="8" rx="3" fill="#0078bf" stroke="#15152a" stroke-width="3"/><path d="M12 27h10M12 32h16" stroke="#15152a" stroke-width="3" stroke-linecap="round"/></svg><p><b>Pour les midis.</b> ${m.lunch}</p></div>`:''}
  </div></div>
-</article>`).join('');
+</article>`}
 
-/* shopping list */
-const S=[
- ['Maraîcher','#00a95c',[['Poireaux','5'],['Carottes','2 kg'],['Brocolis','2'],['Patates douces','2'],['Potimarron','1 grand (1,5 kg)'],['Panais','5'],['Pommes de terre','1,8 kg'],['Oignons','7'],['Échalotes','2'],['Ail','1 tête'],['Gingembre frais','1 morceau de 6 cm'],['Épinards','350 g'],['Mâche','250 g'],['Betteraves cuites','3'],['Persil plat, coriandre, sauge','1 bouquet de chaque']]],
- ['Fruits','#ff6c2f',[['Clémentines','1,5 kg'],['Oranges','6'],['Citrons jaunes bio','2'],['Citrons verts','2'],['Kiwis','6'],['Poires','7'],['Pommes','8']]],
- ['Poissonnier','#0078bf',[['Filet de lieu ou cabillaud','700 g']]],
- ['Boucher et volailler','#765ba7',[['Filets de poulet','700 g'],['Bœuf à braiser (paleron ou joue)','1,6 kg']]],
- ['Crèmerie et fromager','#ffe800',[['Œufs','18'],['Beurre','250 g'],['Lait','50 cl'],['Crème fraîche légère','25 cl'],['Yaourts nature','6'],['Bûche de chèvre','150 g'],['Parmesan','80 g']]],
- ['Épicerie','#ff48b0',[['Penne complètes','500 g'],['Riz basmati','700 g'],['Riz arborio','500 g'],['Lentilles corail','400 g'],['Lait de coco','2 boîtes de 40 cl'],['Pains naan ou pain de campagne','6 naans ou 1 pain'],['Bouillon de légumes et de bœuf peu salés','2'],['Noisettes','60 g'],['Noix','1 poignée'],['Flocons d\'avoine','60 g'],['Chocolat noir','1 tablette'],['Curry doux, cannelle, muscade','à vérifier'],['Sauce soja, sésame, maïzena','à vérifier'],['Concentré de tomate, farine, cassonade','à vérifier'],['Bouquet garni','1']]]
-];
-const KEY='diners-hiver-courses-v2';
-let done={};
-try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){done={}}
+/* shopping list built from ingredients for voted weeks */
+const STALLS=[['Maraîcher','#00a95c',/poireau|carotte|brocoli|chou|céleri|pomme de terre|pommes de terre|patate|oignon|ail\b|échalote|gingembre|épinard|mâche|salade|betterave|potimarron|butternut|panais|champignon|persil|coriandre|sauge|basilic|poivron|courge|navet|olive/i],
+ ['Poissonnier','#0078bf',/saumon|cabillaud|lieu|poisson|crevette|maquereau/i],
+ ['Boucher et volailler','#765ba7',/bœuf|boeuf|poulet|dinde|jambon|porc|veau|agneau|saucisse|lardon/i],
+ ['Crèmerie et fromager','#ffe800',/œuf|oeuf|lait(?! de coco)|beurre|crème|fromage|yaourt|parmesan|mozzarella|emmental|comté|chèvre/i],
+ ['Fruits','#ff6c2f',/citron|orange|pomme|poire|kiwi|clémentine|abricot|banane/i]];
+function buildS(list){const out=STALLS.map(([n,c])=>[n,c,[]]).concat([['Épicerie','#ff48b0',[]]]);
+ list.forEach(m=>m.ing.forEach(([q,t])=>{if(!q&&/^sel|^poivre/i.test(t))return;const i=STALLS.findIndex(([, ,re])=>re.test(t));out[i<0?out.length-1:i][2].push([t,(q?q+' · ':'')+m.day])}));
+ return out.filter(s=>s[2].length)}
+
+const toc=document.getElementById('toc');
+let S=S0,KEY='diners-hiver-courses-v2',done={},total=0,TOC=[];
 const shop=document.getElementById('shop'),count=document.getElementById('count');
-const total=S.reduce((a,s)=>a+s[2].length,0);
 const mini=document.getElementById('mini'),left=document.getElementById('left');
-function upd(){const n=Object.values(done).filter(Boolean).length;count.textContent=n?`${n} sur ${total} dans le panier.`:'';left.textContent=total-n;document.querySelectorAll('input[data-k]').forEach(i=>i.checked=!!done[i.dataset.k])}
-shop.innerHTML=S.map(([name,col,items],si)=>`<div class="stall" style="--s:${col}"><h3><span></span>${name}</h3>${items.map(([t,q],ii)=>{const id=`c-${si}-${ii}`;return `<label for="${id}"><input type="checkbox" id="${id}" data-k="${id}"><span>${t}</span><em>${q}</em></label>`}).join('')}</div>`).join('');
-mini.innerHTML=S.map(([name,col,items],si)=>`<h3 style="--s:${col}"><span></span>${name}</h3>${items.map(([t,q],ii)=>{const k=`c-${si}-${ii}`;return `<label for="m-${k}"><input type="checkbox" id="m-${k}" data-k="${k}"><span>${t}</span><em>${q}</em></label>`}).join('')}`).join('');
+function upd(){const n=Object.keys(done).filter(k=>done[k]&&document.querySelector(`input[data-k="${k}"]`)).length;count.textContent=n?`${n} sur ${total} dans le panier.`:'';left.textContent=total-n;document.querySelectorAll('input[data-k]').forEach(i=>i.checked=!!done[i.dataset.k])}
+let spy=null,cur='';
+function renderWeek(list,label,isBase){
+  M=list;
+  document.getElementById('heroPlate').innerHTML=plate((list.find(m=>m.id==='samedi')||list[0]).plate,'100%');
+  document.getElementById('wk').textContent='Ma semaine';
+  const week=DAYS.map(d=>list.find(m=>m.id===d)||{id:d,day:DAYN[d],off:true});
+  document.getElementById('sum').innerHTML=`<p class="m" style="margin:0 0 6px;font-weight:800">${esc(label)}</p>`+week.map(d=>`<a class="row" data-row="${d.key||d.id}" href="#${d.id}" style="--c:${d.c||'#9a8b7d'}">
+  <div class="d"><b>${d.day}</b><svg class="rowstar" viewBox="0 0 24 24" aria-label="Coup de cœur"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg>${runDays.includes(d.id)?`<span class="tag">${SHOE}Run</span>`:`<span class="tag off">Pas de run</span>`}</div>
+  <div class="pl">${plate(d.plate||FRI,'100%')}</div>
+  <div class="t"><h3>${d.off?'Soir des restes':d.title}</h3><div class="m">${d.off?'Restes de la semaine, soupe de frigo, pain et fromage':`${d.time} · ${d.tag} · dessert : ${d.dessert[0].toLowerCase()}`}</div></div>
+  <div class="k">${d.off?'<span>Repos pour tout le monde.</span>':`<span><i>Petite :</i> ${d.baby[0]}</span><span><i>Grande :</i> ${d.kid[0]}</span>`}</div>
+</a>`).join('');
+  TOC=[['voter','Voter','#ff48b0'],['semaine','Ma semaine','#ffe800'],...week.filter(d=>!d.off).map(m=>[m.id,m.day,m.c]),['favoris','Coups de cœur','#ff48b0'],['historique','Déjà faits','#00a95c'],['reperes','Règles d\'or','#0078bf'],['courses','Liste complète','#ffe800']];
+  if(week.find(d=>d.id==='vendredi'&&d.off))TOC.splice(TOC.findIndex(t=>t[0]==='samedi'),0,['vendredi','Vendredi','#ff48b0']);
+  toc.innerHTML=TOC.map(([i,t,c])=>`<a href="#${i}" data-id="${i}" style="--c:${c}">${t}</a>`).join('');
+  document.getElementById('recipes').innerHTML=list.map(m=>art(m,true)).join('');
+  document.getElementById('vendredi').hidden=!week.find(d=>d.id==='vendredi'&&d.off);
+  S=isBase?S0:buildS(list);KEY=isBase?'diners-hiver-courses-v2':'diners-courses-'+label;
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){done={}}
+  total=S.reduce((a,s)=>a+s[2].length,0);
+  shop.innerHTML=S.map(([name,col,items],si)=>`<div class="stall" style="--s:${col}"><h3><span></span>${name}</h3>${items.map(([t,q],ii)=>{const id=`c-${si}-${ii}`;return `<label for="${id}"><input type="checkbox" id="${id}" data-k="${id}"><span>${t}</span><em>${q}</em></label>`}).join('')}</div>`).join('');
+  mini.innerHTML=S.map(([name,col,items],si)=>`<h3 style="--s:${col}"><span></span>${name}</h3>${items.map(([t,q],ii)=>{const k=`c-${si}-${ii}`;return `<label for="m-${k}"><input type="checkbox" id="m-${k}" data-k="${k}"><span>${t}</span><em>${q}</em></label>`}).join('')}`).join('');
+  upd();
+  const links=[...toc.querySelectorAll('a')];
+  if(spy)spy.disconnect();cur='';
+  spy=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const id=en.target.id;if(id===cur)continue;cur=id;requestAnimationFrame(()=>{let act=null;links.forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on)act=a});if(act)toc.scrollLeft=act.offsetLeft-(toc.clientWidth-act.offsetWidth)/2})}},{rootMargin:'-80px 0px -60% 0px'});
+  TOC.forEach(([i])=>{const el=document.getElementById(i);if(el)spy.observe(el)});
+  try{drawFavs()}catch(_){}
+}
 function tick(e){const k=e.target.dataset&&e.target.dataset.k;if(!k)return;done[k]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}upd()}
 shop.addEventListener('change',tick);mini.addEventListener('change',tick);
 const drawer=document.getElementById('drawer'),cartBtn=document.getElementById('cartBtn'),hideDone=document.getElementById('hideDone');
@@ -532,30 +629,113 @@ cartBtn.addEventListener('click',openD);
 document.getElementById('close').addEventListener('click',closeD);
 document.getElementById('veil').addEventListener('click',closeD);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeD()});
-try{hideDone.checked=localStorage.getItem(KEY+'-hide')==='1'}catch(_){}
+try{hideDone.checked=localStorage.getItem('diners-hiver-courses-v1-hide')==='1'}catch(_){}
 drawer.classList.toggle('hideDone',hideDone.checked);
-hideDone.addEventListener('change',()=>{drawer.classList.toggle('hideDone',hideDone.checked);try{localStorage.setItem(KEY+'-hide',hideDone.checked?'1':'0')}catch(_){}});
-/* highlight the day on screen */
-const links=[...toc.querySelectorAll('a')];
-let cur='';
-const spy=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const id=en.target.id;if(id===cur)continue;cur=id;requestAnimationFrame(()=>{let act=null;links.forEach(a=>{const on=a.dataset.id===id;a.classList.toggle('on',on);if(on)act=a});if(act)toc.scrollLeft=act.offsetLeft-(toc.clientWidth-act.offsetWidth)/2})}},{rootMargin:'-80px 0px -60% 0px'});
-TOC.forEach(([i])=>{const el=document.getElementById(i);if(el)spy.observe(el)});
+hideDone.addEventListener('change',()=>{drawer.classList.toggle('hideDone',hideDone.checked);try{localStorage.setItem('diners-hiver-courses-v1-hide',hideDone.checked?'1':'0')}catch(_){}});
 document.getElementById('reset').addEventListener('click',()=>{done={};try{localStorage.removeItem(KEY)}catch(_){}upd()});
-upd();
+renderWeek(BASE,BASEWEEK.titre,true);
+
+/* ---------- votes ---------- */
+const CFG=window.DINERS_CONFIG||{};
+let sb=null;
+try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key)}catch(e){sb=null}
+let PROP=null,VOTES={},CHOIX=[],who=null;
+try{who=localStorage.getItem('diners-votant')}catch(_){}
+const NAMES={papa:'Papa',maman:'Maman'};
+const vgrid=document.getElementById('vgrid'),vstat=document.getElementById('vstat');
+function setWho(w){who=w;try{localStorage.setItem('diners-votant',w)}catch(_){}document.querySelectorAll('[data-who]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===w));drawVotes()}
+document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>setWho(b.dataset.who)));
+const vkey=(m,v)=>m+'|'+v;
+function doneSet(){const s=new Map();BASE.forEach(m=>s.set(m.title,'21 déc.'));CHOIX.forEach(c=>{if(!PROP||c.semaine!==PROP.semaine)s.set(c.titre,c.semaine.split('-').reverse().slice(0,2).join('/'))});return s}
+function score(id){return ['papa','maman'].reduce((a,v)=>a+(VOTES[vkey(id,v)]||0),0)}
+function drawVotes(){
+  if(!PROP)return;
+  const ds=doneSet();
+  const typ={carbo:'Veille de run',recup:'Récup',both:'Veille et récup'};
+  vgrid.innerHTML=PROP.menus.map((m,i)=>{const mine=who?VOTES[vkey(m.id,who)]||0:0;return `<div class="vc" style="--c:${PAL[i%PAL.length]}">
+   <div class="top"><div class="pl">${plate(m.plate,'100%')}</div><div><h3>${esc(m.title)}</h3><div class="m">${esc(m.time)} · ${esc(m.when)}</div></div></div>
+   <div class="badges"><span class="b">${typ[m.type]||''}</span>${ds.has(m.title)?`<span class="b done">Déjà fait le ${esc(ds.get(m.title))}</span>`:''}</div>
+   <div class="others">${['papa','maman'].map(v=>{const x=VOTES[vkey(m.id,v)]||0;return `<span class="${x>0?'y':x<0?'n':''}">${NAMES[v]} : ${x>0?'envie':x<0?'pas envie':'pas voté'}</span>`}).join('')}</div>
+   <div class="act"><button type="button" class="yes" data-v="1" data-m="${esc(m.id)}" aria-pressed="${mine>0}" ${who?'':'disabled'}>Envie</button><button type="button" class="no" data-v="-1" data-m="${esc(m.id)}" aria-pressed="${mine<0}" ${who?'':'disabled'}>Pas envie</button><button type="button" class="see" data-see="${i}">Voir</button></div>
+  </div>`}).join('');
+  const n=v=>PROP.menus.filter(m=>VOTES[vkey(m.id,v)]).length;
+  vstat.textContent=(who?'':'Choisissez qui vote pour commencer. ')+`Papa a voté ${n('papa')}/12 · Maman ${n('maman')}/12`+(sb?'':' · base de données pas encore branchée, votes gardés sur ce téléphone');
+  drawRank();
+}
+vgrid.addEventListener('click',async e=>{
+  const s=e.target.closest('[data-see]');if(s){const m=PROP.menus[+s.dataset.see];document.getElementById('dbody').innerHTML=art({...m,c:PAL[+s.dataset.see%PAL.length],why:esc(m.why||'')},false);document.getElementById('detail').showModal();return}
+  const b=e.target.closest('button[data-v]');if(!b||!who)return;
+  const id=b.dataset.m,val=+b.dataset.v,k=vkey(id,who),nv=VOTES[k]===val?0:val;
+  VOTES[k]=nv;drawVotes();
+  if(sb){const{error}=await sb.from('votes').upsert({semaine:PROP.semaine,menu_id:id,votant:who,valeur:nv,maj:new Date().toISOString()});if(error){vstat.textContent='Le vote n\'a pas été enregistré. Vérifiez la connexion et réessayez.'}}
+  else{try{localStorage.setItem('diners-votes-'+PROP.semaine,JSON.stringify(VOTES))}catch(_){}}
+});
+document.getElementById('dclose').addEventListener('click',()=>document.getElementById('detail').close());
+
+/* ranking + day assignment */
+let PICK=null,DAYOF={};
+const PREF={lundi:'carbo',mardi:'both',mercredi:'both',jeudi:'recup',vendredi:'any',samedi:'carbo',dimanche:'recup'};
+function assign(ids){const left=[...ids],res={};
+  const order=['samedi','dimanche','lundi','mardi','mercredi','jeudi','vendredi'];
+  for(const d of order){if(!left.length)break;const we=d==='samedi'||d==='dimanche';
+    const sc=id=>{const m=PROP.menus.find(x=>x.id===id);return (((m.when==='Week-end')===we)?4:0)+((m.type===PREF[d]||m.type==='both'||PREF[d]==='any')?2:0)+(PREF[d]==='both'&&m.type!=='both'?1:0)};
+    left.sort((a,b)=>sc(b)-sc(a));res[left.shift()]=d}
+  return res}
+function drawRank(){
+  const res=document.getElementById('res');res.hidden=false;
+  const ranked=PROP.menus.map((m,i)=>({m,i,s:score(m.id)})).sort((a,b)=>b.s-a.s||a.i-b.i);
+  const chosen=CHOIX.filter(c=>c.semaine===PROP.semaine);
+  if(!PICK){PICK=new Set(chosen.length?chosen.map(c=>c.menu_id):ranked.slice(0,7).map(x=>x.m.id));DAYOF=chosen.length?Object.fromEntries(chosen.map(c=>[c.menu_id,c.jour])):assign([...PICK])}
+  document.getElementById('rank').innerHTML=ranked.map(({m,s})=>`<li><input type="checkbox" data-pick="${esc(m.id)}" ${PICK.has(m.id)?'checked':''} aria-label="Retenir ${esc(m.title)}"><span><b>${esc(m.title)}</b><br><span class="sc">${s>0?'+':''}${s} envie${Math.abs(s)>1?'s':''}</span></span>${PICK.has(m.id)?`<select data-day="${esc(m.id)}" aria-label="Jour">${DAYS.map(d=>`<option value="${d}" ${DAYOF[m.id]===d?'selected':''}>${DAYN[d]}</option>`).join('')}</select>`:'<span></span>'}</li>`).join('');
+  const n=PICK.size,days=[...PICK].map(id=>DAYOF[id]),dup=days.length!==new Set(days).size;
+  const btn=document.getElementById('validate');btn.disabled=n!==7||dup;
+  document.getElementById('rmsg').textContent=n!==7?`${n} menus cochés sur 7`:dup?'Deux menus ont le même jour':chosen.length?'Semaine validée. Vous pouvez encore la modifier.':'Prêt à valider';
+}
+document.getElementById('rank').addEventListener('change',e=>{const p=e.target.dataset.pick,d=e.target.dataset.day;
+  if(p){if(e.target.checked)PICK.add(p);else PICK.delete(p);DAYOF=assign([...PICK])}
+  if(d)DAYOF[d]=e.target.value;drawRank()});
+document.getElementById('validate').addEventListener('click',async()=>{
+  const rows=[...PICK].map(id=>{const m=PROP.menus.find(x=>x.id===id);return{semaine:PROP.semaine,menu_id:id,titre:m.title,jour:DAYOF[id],maj:new Date().toISOString()}});
+  const msg=document.getElementById('rmsg');msg.textContent='Enregistrement…';
+  if(sb){const a=await sb.from('choix').delete().eq('semaine',PROP.semaine);const b=a.error?a:await sb.from('choix').insert(rows);if(b.error){msg.textContent='Pas enregistré. Vérifiez la connexion et réessayez.';return}}
+  else{try{localStorage.setItem('diners-choix',JSON.stringify(CHOIX.filter(c=>c.semaine!==PROP.semaine).concat(rows)))}catch(_){}}
+  CHOIX=CHOIX.filter(c=>c.semaine!==PROP.semaine).concat(rows);applyChoice();drawHist();drawRank();location.hash='#semaine';
+});
+function applyChoice(){const chosen=CHOIX.filter(c=>c.semaine===PROP.semaine);if(chosen.length!==7)return;
+  const list=DAYS.map(d=>{const c=chosen.find(x=>x.jour===d);if(!c)return null;const rec=PROP.menus.find(m=>m.id===c.menu_id);return rec?{...asDay(rec,d),c:PAL[DAYS.indexOf(d)]}:null}).filter(Boolean);
+  renderWeek(list,PROP.titre,false)}
+function drawHist(){const byW={};CHOIX.forEach(c=>(byW[c.semaine]=byW[c.semaine]||[]).push(c));
+  const weeks=Object.keys(byW).sort().reverse();
+  document.getElementById('histlist').innerHTML=weeks.map(w=>`<div class="hweek"><h3>Semaine du ${esc(w.split('-').reverse().join('/'))}</h3><ul>${byW[w].sort((a,b)=>DAYS.indexOf(a.jour)-DAYS.indexOf(b.jour)).map(c=>`<li>${esc(DAYN[c.jour]||'')} : ${esc(c.titre)}</li>`).join('')}</ul></div>`).join('')+`<div class="hweek"><h3>${BASEWEEK.titre}</h3><ul>${BASE.map(m=>`<li>${m.day} : ${m.title}</li>`).join('')}</ul></div>`}
+
+async function boot(){
+  try{const idx=await (await fetch('semaines/index.json',{cache:'no-cache'})).json();PROP=await (await fetch('semaines/'+idx.courante+'.json',{cache:'no-cache'})).json()}
+  catch(e){document.getElementById('vweek').textContent='Les menus proposés ne se sont pas chargés. Vérifiez la connexion.';return}
+  document.getElementById('vweek').textContent=`${PROP.titre} : 12 dîners proposés (8 de semaine, 4 de week-end). Chacun vote sur son téléphone, puis on garde les 7 préférés.`;
+  if(who)setWho(who);
+  if(sb){
+    const[v,c]=await Promise.all([sb.from('votes').select('*').eq('semaine',PROP.semaine),sb.from('choix').select('*')]);
+    if(v.error||c.error)vstat.textContent='Impossible de joindre la base de données pour le moment.';
+    (v.data||[]).forEach(r=>VOTES[vkey(r.menu_id,r.votant)]=r.valeur);CHOIX=c.data||[];
+    sb.channel('diners').on('postgres_changes',{event:'*',schema:'public',table:'votes'},p=>{const r=p.new;if(r&&r.semaine===PROP.semaine){VOTES[vkey(r.menu_id,r.votant)]=r.valeur;drawVotes()}})
+      .on('postgres_changes',{event:'*',schema:'public',table:'choix'},async()=>{const c2=await sb.from('choix').select('*');if(!c2.error){CHOIX=c2.data;PICK=null;applyChoice();drawHist();drawVotes()}}).subscribe();
+  }else{try{VOTES=JSON.parse(localStorage.getItem('diners-votes-'+PROP.semaine))||{};CHOIX=JSON.parse(localStorage.getItem('diners-choix'))||[]}catch(_){}}
+  drawVotes();applyChoice();drawHist();
+}
+drawHist();boot();
 /* coups de cœur */
 const FKEY='diners-favoris-v1';
 let favs={};
 try{favs=JSON.parse(localStorage.getItem(FKEY))||{}}catch(e){favs={}}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function drawFavs(){
   const ids=Object.keys(favs).reverse();
   document.querySelectorAll('.star[data-fav]').forEach(b=>{const on=!!favs[b.dataset.fav];b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Dans mes coups de cœur':'Coup de cœur'});
   document.querySelectorAll('.row[data-row]').forEach(r=>r.classList.toggle('fav',!!favs[r.dataset.row]));
   const box=document.getElementById('favlist');
   if(!ids.length){box.innerHTML='<p class="empty">Pas encore de coup de cœur. Ouvrez une recette et touchez l\'étoile.</p>';return}
-  box.innerHTML='<div class="favlist">'+ids.map(id=>{const f=favs[id],m=M.find(x=>x.id===id);return `<a class="fav-card" href="${m?'#'+id:'#favoris'}" style="--c:${m?m.c:'#ffe800'}">${m?`<div class="pl">${plate(m.plate,'100%')}</div>`:''}<div><b>${esc(f.t)}</b><small>${esc(f.d)}${f.at?' · ajouté le '+esc(f.at):''}</small></div></a>`}).join('')+'</div>';
+  box.innerHTML='<div class="favlist">'+ids.map(id=>{const f=favs[id],m=M.find(x=>x.key===id);return `<a class="fav-card" href="${m?'#'+m.id:'#favoris'}" style="--c:${m?m.c:'#ffe800'}">${m?`<div class="pl">${plate(m.plate,'100%')}</div>`:''}<div><b>${esc(f.t)}</b><small>${esc(f.d)}${f.at?' · ajouté le '+esc(f.at):''}</small></div></a>`}).join('')+'</div>';
 }
-document.addEventListener('click',e=>{const b=e.target.closest('.star[data-fav]');if(!b)return;const id=b.dataset.fav,m=M.find(x=>x.id===id);if(favs[id])delete favs[id];else{const n=new Date();favs[id]={t:m.title,d:m.day+' · '+m.when,at:n.toLocaleDateString('fr-FR')}}try{localStorage.setItem(FKEY,JSON.stringify(favs))}catch(_){}drawFavs()});
+document.addEventListener('click',e=>{const b=e.target.closest('.star[data-fav]');if(!b)return;const id=b.dataset.fav,m=M.find(x=>x.key===id);if(favs[id])delete favs[id];else{const n=new Date();favs[id]={t:m.title,d:m.day+' · '+m.when,at:n.toLocaleDateString('fr-FR')}}try{localStorage.setItem(FKEY,JSON.stringify(favs))}catch(_){}drawFavs()});
 drawFavs();
 addEventListener('claude:export',e=>e.detail.setRows('#shop',S.flatMap(([name,,items],si)=>items.map(([t,q],ii)=>({'Étal':name,'Produit':t,'Quantité':q,'Dans le panier':done[`c-${si}-${ii}`]?'oui':'non'})))));
 }

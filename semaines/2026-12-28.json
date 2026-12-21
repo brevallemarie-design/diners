@@ -1,0 +1,1161 @@
+{
+ "semaine": "2026-12-28",
+ "titre": "Semaine du 28 décembre",
+ "menus": [
+  {
+   "id": "saumon-celeri",
+   "when": "Semaine",
+   "type": "recup",
+   "c": "#ff6c2f",
+   "time": "30 min",
+   "title": "Saumon rôti, purée de céleri & brocolis",
+   "sub": "Un poisson gras fondant, une purée douce au goût de noisette et des petits arbres verts.",
+   "why": "Les oméga-3 du saumon aident à récupérer, la purée recharge en glucides.",
+   "plate": {
+    "seed": 101,
+    "base": "#f3ead8",
+    "half": "#ffd3b0",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 5,
+      "s": 12,
+      "c": "#ff8a5c",
+      "r": 45
+     },
+     {
+      "k": "tree",
+      "n": 7,
+      "s": 7,
+      "c": "#2f8a3e"
+     },
+     {
+      "k": "dot",
+      "n": 6,
+      "s": 3,
+      "c": "#ffffff"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "1 kg",
+     "pavé de saumon sans peau (ou 6 pavés)"
+    ],
+    [
+     "1",
+     "boule de céleri-rave (environ 800 g)"
+    ],
+    [
+     "800 g",
+     "pommes de terre"
+    ],
+    [
+     "2",
+     "brocolis"
+    ],
+    [
+     "20 cl",
+     "lait"
+    ],
+    [
+     "40 g",
+     "beurre"
+    ],
+    [
+     "1",
+     "citron"
+    ],
+    [
+     "",
+     "huile d'olive, sel, poivre (adultes)"
+    ]
+   ],
+   "steps": [
+    "Préchauffez le four à 200 °C. Épluchez le céleri au couteau (sa peau est épaisse) et les pommes de terre, puis coupez-les en cubes de 3 cm.",
+    "Mettez les cubes dans une grande casserole d'eau froide salée. Portez à ébullition et laissez cuire 20 min, jusqu'à ce que la pointe d'un couteau entre sans résistance.",
+    "Pendant ce temps, posez le saumon sur une plaque couverte de papier cuisson, arrosez d'un filet d'huile. Enfournez 12 à 15 min : le cœur doit rester juste nacré et se détacher en lamelles.",
+    "Détaillez les brocolis en petites fleurettes et faites-les cuire 6 min à la vapeur.",
+    "Égouttez céleri et pommes de terre, écrasez-les au presse-purée avec le lait chaud et le beurre.",
+    "Servez les filles, mettez 2 parts en boîte. Pour les adultes : sel, poivre et un filet de citron sur le saumon."
+   ],
+   "baby": [
+    "Saumon émietté (environ 20 g), en vérifiant les arêtes.",
+    "Purée telle quelle, sans sel.",
+    "Fleurettes fondantes à attraper."
+   ],
+   "kid": [
+    "« Poisson rose et petits arbres » : elle compte les brocolis.",
+    "Elle écrase la purée au presse-purée avec vous."
+   ],
+   "dessert": [
+    "Clémentines",
+    "Pour tout le monde, en quartiers."
+   ],
+   "lunch": "Le saumon se mange froid émietté sur la purée réchauffée. 2 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "coquillettes-jambon",
+   "when": "Semaine",
+   "type": "carbo",
+   "c": "#ffe800",
+   "time": "30 min",
+   "title": "Gratin de coquillettes, jambon & poireaux",
+   "sub": "Le doudou des dîners : des coquillettes crémeuses, du jambon et un dessus gratiné.",
+   "why": "Veille de run : un bon plat de pâtes pour remplir les réserves.",
+   "plate": {
+    "seed": 103,
+    "base": "#f6d77a",
+    "food": [
+     {
+      "k": "tube",
+      "n": 30,
+      "s": 6,
+      "c": "#f4c95d"
+     },
+     {
+      "k": "chunk",
+      "n": 8,
+      "s": 6,
+      "c": "#ff9fb0"
+     },
+     {
+      "k": "ring",
+      "n": 8,
+      "s": 4,
+      "c": "#8cc56a",
+      "c2": "#d9efc4"
+     },
+     {
+      "k": "dot",
+      "n": 12,
+      "s": 3,
+      "c": "#e0a040"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "600 g",
+     "coquillettes"
+    ],
+    [
+     "4",
+     "tranches épaisses de jambon blanc"
+    ],
+    [
+     "3",
+     "poireaux"
+    ],
+    [
+     "40 cl",
+     "lait"
+    ],
+    [
+     "20 cl",
+     "crème fraîche légère"
+    ],
+    [
+     "100 g",
+     "emmental râpé"
+    ],
+    [
+     "20 g",
+     "beurre"
+    ],
+    [
+     "",
+     "muscade, poivre (adultes)"
+    ]
+   ],
+   "steps": [
+    "Préchauffez le four en position grill. Faites chauffer une grande casserole d'eau pour les pâtes.",
+    "Préparez les poireaux : coupez la racine et le vert foncé, fendez-les, rincez-les et émincez-les finement. Faites-les fondre 10 min à couvert dans le beurre, à feu moyen, avec 3 c. à s. d'eau.",
+    "Faites cuire les coquillettes 2 min de moins que le temps indiqué (elles finiront au four). Égouttez.",
+    "Coupez le jambon en petits carrés. Dans la casserole des pâtes, mélangez coquillettes, poireaux, jambon, lait et crème.",
+    "Versez dans un grand plat, parsemez d'emmental. Passez 8 à 10 min sous le grill, jusqu'à ce que le dessus soit doré et que ça bouillonne sur les bords.",
+    "Servez les filles et 2 boîtes. Muscade et poivre pour les adultes."
+   ],
+   "baby": [
+    "Le jambon est salé : 1 ou 2 petits carrés seulement, plutôt des pâtes et des poireaux.",
+    "Coquillettes bien tendres, parfaites à attraper."
+   ],
+   "kid": [
+    "Elle parsème le fromage avant le four.",
+    "Elle cherche les « confettis roses » de jambon."
+   ],
+   "dessert": [
+    "Kiwis",
+    "Coupés en deux, à la cuillère."
+   ],
+   "lunch": "Se réchauffe très bien 2 min au micro-ondes. 2 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "curry-poischiches",
+   "when": "Semaine",
+   "type": "both",
+   "c": "#e2a400",
+   "time": "30 min",
+   "title": "Curry doux de pois chiches, chou-fleur & épinards",
+   "sub": "Un plat doré et parfumé, sans viande, qui tient au corps.",
+   "why": "Pois chiches et riz : glucides et protéines végétales, du fer avec le citron.",
+   "plate": {
+    "seed": 107,
+    "base": "#f2b544",
+    "half": "#fffaf0",
+    "food": [
+     {
+      "k": "dot",
+      "n": 22,
+      "s": 5,
+      "c": "#e8c27a",
+      "r": 60
+     },
+     {
+      "k": "dot",
+      "n": 8,
+      "s": 8,
+      "c": "#fff6df"
+     },
+     {
+      "k": "leaf",
+      "n": 9,
+      "s": 7,
+      "c": "#2e7d3a"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "2 boîtes",
+     "de pois chiches (2 × 400 g, égouttés)"
+    ],
+    [
+     "1",
+     "chou-fleur"
+    ],
+    [
+     "200 g",
+     "épinards"
+    ],
+    [
+     "2",
+     "oignons, 2 gousses d'ail, 3 cm de gingembre"
+    ],
+    [
+     "1,5 c. à s.",
+     "de curry doux"
+    ],
+    [
+     "1 boîte",
+     "de tomates concassées (400 g)"
+    ],
+    [
+     "40 cl",
+     "lait de coco"
+    ],
+    [
+     "400 g",
+     "riz basmati"
+    ],
+    [
+     "1",
+     "citron vert, coriandre"
+    ]
+   ],
+   "steps": [
+    "Lancez le riz : rincé, 60 cl d'eau, 12 min à couvert à feu très doux, puis 5 min de repos.",
+    "Émincez les oignons, écrasez l'ail, râpez le gingembre. Détaillez le chou-fleur en petits bouquets.",
+    "Dans une cocotte, faites fondre les oignons 5 min dans 2 c. à s. d'huile. Ajoutez ail, gingembre et curry, 1 min.",
+    "Ajoutez chou-fleur, pois chiches rincés, tomates et lait de coco. Couvrez et laissez mijoter 15 min : le chou-fleur doit être tendre.",
+    "Ajoutez les épinards, remuez 2 min jusqu'à ce qu'ils fondent.",
+    "Servez les filles et 2 boîtes. Pour les adultes : sel, citron vert, coriandre."
+   ],
+   "baby": [
+    "Pois chiches écrasés à la fourchette (entiers, ils sont trop ronds à 1 an).",
+    "Bouquets de chou-fleur fondants."
+   ],
+   "kid": [
+    "Elle égoutte et rince les pois chiches dans la passoire.",
+    "« Curry soleil » avec du riz en forme de dôme."
+   ],
+   "dessert": [
+    "Yaourt & poire",
+    "Dés de poire sur un yaourt nature."
+   ],
+   "lunch": "Encore meilleur le lendemain. 3 jours au frigo, se congèle.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "galettes-completes",
+   "when": "Semaine",
+   "type": "recup",
+   "c": "#765ba7",
+   "time": "25 min",
+   "title": "Galettes de sarrasin complètes & salade de mâche",
+   "sub": "Jambon, œuf, fromage : le dîner crêperie que tout le monde attend.",
+   "why": "Sarrasin, œufs et fromage : de quoi récupérer sans lourdeur.",
+   "plate": {
+    "seed": 109,
+    "base": "#9a6a3a",
+    "food": [
+     {
+      "k": "dot",
+      "n": 1,
+      "s": 22,
+      "c": "#fff8e8",
+      "r": 1
+     },
+     {
+      "k": "dot",
+      "n": 1,
+      "s": 9,
+      "c": "#ffc93c",
+      "r": 1
+     },
+     {
+      "k": "chunk",
+      "n": 6,
+      "s": 7,
+      "c": "#ffb0bf",
+      "r": 48
+     },
+     {
+      "k": "dot",
+      "n": 14,
+      "s": 3,
+      "c": "#f2d27a",
+      "r": 55
+     }
+    ]
+   },
+   "ing": [
+    [
+     "10",
+     "galettes de sarrasin du commerce (ou de la crêperie)"
+    ],
+    [
+     "8",
+     "œufs"
+    ],
+    [
+     "6",
+     "tranches de jambon blanc"
+    ],
+    [
+     "200 g",
+     "emmental ou comté râpé"
+    ],
+    [
+     "30 g",
+     "beurre"
+    ],
+    [
+     "250 g",
+     "mâche"
+    ],
+    [
+     "",
+     "vinaigrette : moutarde, vinaigre, huile"
+    ]
+   ],
+   "steps": [
+    "Préparez la vinaigrette au fond d'un saladier et posez la mâche dessus, sans mélanger.",
+    "Faites chauffer une grande poêle à feu moyen avec une noisette de beurre. Posez une galette à plat.",
+    "Parsemez de fromage, posez une tranche de jambon, cassez un œuf au centre. Pour les filles, crevez le jaune et étalez-le à la fourchette.",
+    "Laissez cuire 3 à 4 min : le blanc doit être pris. Couvrez 1 min si besoin, pour la petite l'œuf doit être bien cuit.",
+    "Repliez les bords en carré et glissez dans une assiette. Gardez au chaud au four à 80 °C le temps de faire les suivantes.",
+    "Mélangez la salade et servez. Pour les midis, gardez 2 galettes garnies et repliées."
+   ],
+   "baby": [
+    "Galette coupée en lanières, œuf bien cuit, peu de jambon."
+   ],
+   "kid": [
+    "Elle casse son œuf toute seule sur sa galette.",
+    "Elle replie les bords comme une enveloppe."
+   ],
+   "dessert": [
+    "Pommes poêlées",
+    "2 pommes en quartiers, 5 min à la poêle avec un peu de beurre et de cannelle."
+   ],
+   "lunch": "Réchauffez 5 min à la poêle à feu doux. À manger le lendemain.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "minestrone",
+   "when": "Semaine",
+   "type": "carbo",
+   "c": "#00a95c",
+   "time": "35 min",
+   "title": "Minestrone d'hiver aux haricots blancs",
+   "sub": "Une soupe-repas pleine de légumes, de petites pâtes et de haricots, avec du parmesan.",
+   "why": "Veille de run : pâtes et haricots pour les glucides, beaucoup d'eau et de légumes.",
+   "plate": {
+    "seed": 113,
+    "base": "#e2843a",
+    "food": [
+     {
+      "k": "dot",
+      "n": 14,
+      "s": 5,
+      "c": "#fff6df"
+     },
+     {
+      "k": "ring",
+      "n": 8,
+      "s": 5,
+      "c": "#ff8a2a",
+      "c2": "#ffb15e"
+     },
+     {
+      "k": "leaf",
+      "n": 10,
+      "s": 6,
+      "c": "#2e7d3a"
+     },
+     {
+      "k": "tube",
+      "n": 16,
+      "s": 4,
+      "c": "#f4d58a"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "2",
+     "oignons et 2 gousses d'ail"
+    ],
+    [
+     "4",
+     "carottes"
+    ],
+    [
+     "2",
+     "poireaux"
+    ],
+    [
+     "¼",
+     "de chou vert"
+    ],
+    [
+     "2",
+     "pommes de terre"
+    ],
+    [
+     "1 boîte",
+     "de tomates concassées (400 g)"
+    ],
+    [
+     "2 boîtes",
+     "de haricots blancs (2 × 400 g)"
+    ],
+    [
+     "250 g",
+     "petites pâtes (coquillettes, ditalini)"
+    ],
+    [
+     "2 l",
+     "bouillon de légumes peu salé"
+    ],
+    [
+     "80 g",
+     "parmesan, pain de campagne"
+    ]
+   ],
+   "steps": [
+    "Coupez tous les légumes en petits dés de 1 cm (carottes, pommes de terre), poireaux et chou en fines lanières. C'est l'étape la plus longue, demandez de l'aide.",
+    "Dans une grande cocotte, faites revenir oignons et ail émincés 5 min dans 2 c. à s. d'huile d'olive.",
+    "Ajoutez carottes, poireaux et pommes de terre, remuez 2 min. Versez tomates et bouillon. Portez à ébullition puis laissez frémir 15 min.",
+    "Ajoutez le chou, les haricots rincés et les pâtes. Laissez cuire le temps indiqué sur le paquet des pâtes, en remuant de temps en temps.",
+    "Goûtez : les légumes doivent être tendres. Ajoutez un peu d'eau si c'est trop épais.",
+    "Servez les filles et 2 boîtes. Pour les adultes : parmesan râpé, poivre et un filet d'huile d'olive."
+   ],
+   "baby": [
+    "Égouttez un peu sa part : légumes, pâtes et haricots écrasés, à la cuillère ou aux doigts."
+   ],
+   "kid": [
+    "Elle verse les légumes coupés dans la cocotte.",
+    "Elle râpe le parmesan avec une petite râpe."
+   ],
+   "dessert": [
+    "Clémentines",
+    "Pour tout le monde."
+   ],
+   "lunch": "Les pâtes gonflent : ajoutez de l'eau en réchauffant. 3 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "boulettes-spaghetti",
+   "when": "Semaine",
+   "type": "carbo",
+   "c": "#f15060",
+   "time": "35 min",
+   "title": "Boulettes de bœuf à la tomate & spaghetti",
+   "sub": "Des boulettes moelleuses mijotées dans une sauce tomate douce. Les enfants en redemandent.",
+   "why": "Veille de run : spaghetti pour les glucides, bœuf pour le fer.",
+   "plate": {
+    "seed": 127,
+    "base": "#d9452f",
+    "food": [
+     {
+      "k": "ring",
+      "n": 14,
+      "s": 8,
+      "c": "#f4d58a",
+      "r": 55
+     },
+     {
+      "k": "dot",
+      "n": 7,
+      "s": 9,
+      "c": "#7a3a22",
+      "r": 40
+     },
+     {
+      "k": "leaf",
+      "n": 5,
+      "s": 5,
+      "c": "#3f7d3a"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "600 g",
+     "bœuf haché (5 % de matières grasses)"
+    ],
+    [
+     "1",
+     "œuf"
+    ],
+    [
+     "40 g",
+     "chapelure ou mie de pain"
+    ],
+    [
+     "50 g",
+     "parmesan râpé"
+    ],
+    [
+     "2",
+     "oignons et 2 gousses d'ail"
+    ],
+    [
+     "2 boîtes",
+     "de tomates concassées (2 × 400 g)"
+    ],
+    [
+     "600 g",
+     "spaghetti"
+    ],
+    [
+     "",
+     "basilic ou origan, huile d'olive"
+    ]
+   ],
+   "steps": [
+    "Mettez de l'eau à chauffer pour les pâtes. Dans un saladier, mélangez le bœuf, l'œuf, la chapelure, la moitié du parmesan et la moitié d'un oignon râpé.",
+    "Formez des boulettes de la taille d'une noix (environ 30). Mouillez vos mains, la pâte ne collera pas.",
+    "Dans une grande sauteuse, faites dorer les boulettes 5 min dans 2 c. à s. d'huile, en les tournant. Réservez-les sur une assiette.",
+    "Dans la même sauteuse, faites fondre le reste d'oignon et l'ail 3 min. Ajoutez les tomates, remettez les boulettes et laissez mijoter 15 min à couvert, à feu doux.",
+    "Pendant ce temps, faites cuire les spaghetti. Égouttez.",
+    "Servez les filles et 2 boîtes. Pour les adultes : sel, poivre, basilic et le reste du parmesan."
+   ],
+   "baby": [
+    "Une boulette écrasée (environ 20 g) et des spaghetti coupés courts."
+   ],
+   "kid": [
+    "Elle roule les boulettes avec vous.",
+    "Elle mange les spaghetti « comme Belle et le Clochard »."
+   ],
+   "dessert": [
+    "Poire",
+    "En quartiers."
+   ],
+   "lunch": "Boulettes et sauce se réchauffent parfaitement. 3 jours au frigo, se congèlent.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "brandade-express",
+   "when": "Semaine",
+   "type": "recup",
+   "c": "#0078bf",
+   "time": "35 min",
+   "title": "Brandade express de cabillaud & salade",
+   "sub": "Une purée de poisson à l'ail doux, gratinée, avec une salade croquante.",
+   "why": "Après la séance : protéines du poisson et purée pour recharger.",
+   "plate": {
+    "seed": 131,
+    "base": "#f7ecd0",
+    "food": [
+     {
+      "k": "dot",
+      "n": 30,
+      "s": 4,
+      "c": "#fffaf0"
+     },
+     {
+      "k": "chunk",
+      "n": 6,
+      "s": 6,
+      "c": "#e8c27a"
+     },
+     {
+      "k": "leaf",
+      "n": 6,
+      "s": 5,
+      "c": "#3f7d3a"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "800 g",
+     "dos de cabillaud (frais ou surgelé)"
+    ],
+    [
+     "1,2 kg",
+     "pommes de terre"
+    ],
+    [
+     "50 cl",
+     "lait"
+    ],
+    [
+     "2",
+     "gousses d'ail"
+    ],
+    [
+     "4 c. à s.",
+     "d'huile d'olive"
+    ],
+    [
+     "50 g",
+     "emmental râpé"
+    ],
+    [
+     "250 g",
+     "mâche ou salade"
+    ],
+    [
+     "1",
+     "citron, persil"
+    ]
+   ],
+   "steps": [
+    "Épluchez les pommes de terre, coupez-les en morceaux et faites-les cuire 20 min dans l'eau salée.",
+    "Pendant ce temps, mettez le cabillaud dans une casserole avec le lait et l'ail. Faites frémir 8 min à feu doux : le poisson doit s'effeuiller. Retirez le poisson, gardez le lait.",
+    "Préchauffez le grill du four. Égouttez les pommes de terre et écrasez-les avec 20 cl du lait chaud et l'huile d'olive.",
+    "Émiettez le poisson à la fourchette en retirant les arêtes, mélangez-le à la purée avec l'ail écrasé.",
+    "Versez dans un plat, parsemez de fromage et passez 5 min sous le grill.",
+    "Servez avec la salade. Pour les adultes : citron, persil, poivre."
+   ],
+   "baby": [
+    "Brandade avant le fromage, bien vérifiée (pas d'arêtes)."
+   ],
+   "kid": [
+    "« Purée magique » : elle cherche le poisson caché."
+   ],
+   "dessert": [
+    "Compote pomme-cannelle",
+    "Maison ou en pot."
+   ],
+   "lunch": "Se réchauffe 2 min au micro-ondes. 2 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "croque-veloute",
+   "when": "Semaine",
+   "type": "recup",
+   "c": "#ff48b0",
+   "time": "25 min",
+   "title": "Croque-monsieur maison & velouté de carottes",
+   "sub": "Le dîner cocooning du soir pressé : un velouté orange et des croques dorés.",
+   "why": "Après une séance : pain, jambon et fromage pour récupérer, des carottes pour les vitamines.",
+   "plate": {
+    "seed": 137,
+    "base": "#ff9a3c",
+    "half": "#f3d6a0",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 3,
+      "s": 16,
+      "c": "#e8b860",
+      "r": 30
+     },
+     {
+      "k": "dot",
+      "n": 8,
+      "s": 3,
+      "c": "#fff6df",
+      "r": 60
+     }
+    ]
+   },
+   "ing": [
+    [
+     "1,2 kg",
+     "carottes"
+    ],
+    [
+     "2",
+     "oignons"
+    ],
+    [
+     "1,2 l",
+     "bouillon de légumes peu salé"
+    ],
+    [
+     "10 cl",
+     "crème légère"
+    ],
+    [
+     "16",
+     "tranches de pain de mie complet"
+    ],
+    [
+     "8",
+     "tranches de jambon blanc"
+    ],
+    [
+     "200 g",
+     "emmental ou comté râpé"
+    ],
+    [
+     "30 g",
+     "beurre"
+    ]
+   ],
+   "steps": [
+    "Épluchez et coupez les carottes en rondelles, émincez les oignons. Faites-les revenir 3 min dans une cocotte avec un filet d'huile.",
+    "Versez le bouillon, couvrez et laissez cuire 20 min : les carottes s'écrasent facilement.",
+    "Pendant ce temps, préchauffez le four à 220 °C. Beurrez légèrement les tranches de pain sur une face.",
+    "Montez les croques sur une plaque : pain (beurre dessous), fromage, jambon, fromage, pain (beurre dessus).",
+    "Enfournez 10 à 12 min, jusqu'à ce qu'ils soient dorés.",
+    "Mixez la soupe avec la crème. Servez."
+   ],
+   "baby": [
+    "Velouté nature, croque coupé en petits bâtonnets, peu de jambon."
+   ],
+   "kid": [
+    "Elle monte son croque toute seule."
+   ],
+   "dessert": [
+    "Kiwis",
+    "À la cuillère."
+   ],
+   "lunch": "Le velouté se garde 3 jours. Le croque se réchauffe 5 min au four.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "hachis-patate-douce",
+   "when": "Week-end",
+   "type": "recup",
+   "c": "#ff6c2f",
+   "time": "1 h",
+   "title": "Hachis parmentier de bœuf & patate douce",
+   "sub": "Le classique familial, avec une purée orange plus douce et une viande mijotée aux carottes.",
+   "why": "Après la sortie longue : bœuf pour le fer et les protéines, patate douce pour les glucides.",
+   "plate": {
+    "seed": 139,
+    "base": "#7a3a22",
+    "half": "#f7a64a",
+    "food": [
+     {
+      "k": "dot",
+      "n": 20,
+      "s": 4,
+      "c": "#ffb35c",
+      "r": 60
+     },
+     {
+      "k": "leaf",
+      "n": 4,
+      "s": 5,
+      "c": "#3f7d3a"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "800 g",
+     "bœuf haché"
+    ],
+    [
+     "1 kg",
+     "patates douces"
+    ],
+    [
+     "600 g",
+     "pommes de terre"
+    ],
+    [
+     "3",
+     "carottes"
+    ],
+    [
+     "2",
+     "oignons"
+    ],
+    [
+     "1 boîte",
+     "de tomates concassées (400 g)"
+    ],
+    [
+     "20 cl",
+     "lait"
+    ],
+    [
+     "40 g",
+     "beurre"
+    ],
+    [
+     "80 g",
+     "emmental râpé"
+    ]
+   ],
+   "steps": [
+    "Épluchez patates douces et pommes de terre, coupez-les en morceaux et faites-les cuire 20 min dans l'eau.",
+    "Pendant ce temps, faites revenir les oignons émincés et les carottes râpées 5 min dans une poêle avec un peu d'huile.",
+    "Ajoutez le bœuf et faites-le cuire 5 min en l'émiettant. Ajoutez les tomates et laissez mijoter 10 min.",
+    "Préchauffez le four à 200 °C. Écrasez les patates avec le lait chaud et le beurre.",
+    "Dans un grand plat, étalez la viande puis la purée. Faites des sillons à la fourchette et parsemez de fromage.",
+    "Enfournez 20 min, jusqu'à ce que le dessus soit doré."
+   ],
+   "baby": [
+    "Une part de purée et de viande bien mélangées, sans sel."
+   ],
+   "kid": [
+    "Elle dessine des vagues sur la purée à la fourchette."
+   ],
+   "dessert": [
+    "Crumble pomme-poire",
+    "30 min au four en même temps."
+   ],
+   "lunch": "Se réchauffe 2 min au micro-ondes. 3 jours au frigo, se congèle.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "blanquette-dinde",
+   "when": "Week-end",
+   "type": "recup",
+   "c": "#00a95c",
+   "time": "1 h 15",
+   "title": "Blanquette de dinde aux champignons & riz",
+   "sub": "Une sauce blanche douce et onctueuse, des champignons de Paris, des carottes fondantes.",
+   "why": "Après la sortie longue : une viande maigre et du riz pour bien récupérer.",
+   "plate": {
+    "seed": 149,
+    "base": "#f5ecd8",
+    "half": "#fffdf7",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 8,
+      "s": 8,
+      "c": "#f1d7a8",
+      "r": 45
+     },
+     {
+      "k": "dot",
+      "n": 8,
+      "s": 5,
+      "c": "#c9a37a"
+     },
+     {
+      "k": "ring",
+      "n": 6,
+      "s": 5,
+      "c": "#ff8a2a",
+      "c2": "#ffb15e"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "1,2 kg",
+     "escalopes de dinde"
+    ],
+    [
+     "500 g",
+     "champignons de Paris"
+    ],
+    [
+     "4",
+     "carottes"
+    ],
+    [
+     "1",
+     "oignon piqué de 2 clous de girofle"
+    ],
+    [
+     "1",
+     "bouquet garni"
+    ],
+    [
+     "1,5 l",
+     "bouillon de volaille peu salé"
+    ],
+    [
+     "40 g",
+     "beurre et 40 g de farine"
+    ],
+    [
+     "20 cl",
+     "crème fraîche"
+    ],
+    [
+     "1",
+     "jaune d'œuf et 1 citron"
+    ],
+    [
+     "400 g",
+     "riz"
+    ]
+   ],
+   "steps": [
+    "Coupez la dinde en gros cubes, les carottes en rondelles. Mettez-les dans une cocotte avec l'oignon, le bouquet garni et le bouillon. Portez à frémissement et laissez cuire 40 min à couvert.",
+    "Pendant ce temps, faites revenir les champignons émincés 5 min dans une poêle avec un peu de beurre. Lancez le riz 20 min avant la fin.",
+    "Prélevez 60 cl du bouillon de cuisson. Dans une casserole, faites fondre le beurre, ajoutez la farine et remuez 1 min. Versez le bouillon petit à petit en fouettant : la sauce épaissit.",
+    "Hors du feu, mélangez la crème et le jaune d'œuf, puis ajoutez-les à la sauce avec un filet de citron.",
+    "Égouttez viande et carottes, retirez oignon et bouquet garni. Mélangez avec la sauce et les champignons.",
+    "Servez avec le riz."
+   ],
+   "baby": [
+    "Dinde en petits morceaux tendres, carottes, riz et un peu de sauce."
+   ],
+   "kid": [
+    "Elle essuie les champignons avec un papier."
+   ],
+   "dessert": [
+    "Clémentines",
+    "Pour tout le monde."
+   ],
+   "lunch": "Se réchauffe doucement à la casserole. 3 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "pizza-maison",
+   "when": "Week-end",
+   "type": "carbo",
+   "c": "#f15060",
+   "time": "1 h 30 dont 1 h de pousse",
+   "title": "Pizzas maison du samedi",
+   "sub": "Une pâte faite ensemble, chacun garnit sa pizza. Le dîner jeu du samedi soir.",
+   "why": "Veille de sortie longue : beaucoup de pâte, peu de gras.",
+   "plate": {
+    "seed": 151,
+    "base": "#e8b860",
+    "food": [
+     {
+      "k": "dot",
+      "n": 1,
+      "s": 60,
+      "c": "#d9452f",
+      "r": 1
+     },
+     {
+      "k": "dot",
+      "n": 10,
+      "s": 6,
+      "c": "#fff6df",
+      "r": 50
+     },
+     {
+      "k": "leaf",
+      "n": 6,
+      "s": 6,
+      "c": "#2e7d3a",
+      "r": 45
+     },
+     {
+      "k": "chunk",
+      "n": 6,
+      "s": 5,
+      "c": "#ffb0bf",
+      "r": 45
+     }
+    ]
+   },
+   "ing": [
+    [
+     "750 g",
+     "farine (dont 250 g de farine complète)"
+    ],
+    [
+     "1 sachet",
+     "de levure de boulanger sèche"
+    ],
+    [
+     "45 cl",
+     "eau tiède"
+    ],
+    [
+     "4 c. à s.",
+     "d'huile d'olive, 1 c. à c. de sel"
+    ],
+    [
+     "2 boîtes",
+     "de coulis de tomate (2 × 400 g)"
+    ],
+    [
+     "2",
+     "mozzarella"
+    ],
+    [
+     "",
+     "garnitures : jambon, champignons, poivron, olives, oignon rouge"
+    ]
+   ],
+   "steps": [
+    "Dans un grand saladier, mélangez farine, levure et sel. Versez l'eau tiède et l'huile, mélangez à la cuillère puis pétrissez 5 min à la main sur le plan de travail : la pâte doit être souple et ne plus coller.",
+    "Remettez-la dans le saladier, couvrez d'un torchon et laissez lever 1 h dans un endroit tiède. Elle doit doubler de volume.",
+    "Préchauffez le four au maximum (250 °C). Préparez les garnitures en petits morceaux.",
+    "Divisez la pâte en 6 boules. Étalez-les sur du papier cuisson, au rouleau ou avec les mains, sur 5 mm d'épaisseur.",
+    "Garnissez : coulis, mozzarella, garnitures. Chacun fait la sienne.",
+    "Enfournez 10 à 12 min, jusqu'à ce que les bords soient dorés."
+   ],
+   "baby": [
+    "Mini-pizza tomate-mozzarella coupée en bâtonnets."
+   ],
+   "kid": [
+    "Elle pétrit, étale et garnit sa pizza elle-même."
+   ],
+   "dessert": [
+    "Salade d'oranges à la cannelle",
+    "Oranges en rondelles, une pincée de cannelle."
+   ],
+   "lunch": "Froide ou réchauffée 5 min à la poêle. 2 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "tajine-poulet",
+   "when": "Week-end",
+   "type": "both",
+   "c": "#e2a400",
+   "time": "1 h 15",
+   "title": "Tajine de poulet, carottes, pois chiches & semoule",
+   "sub": "Un plat qui parfume toute la maison, aux épices douces et aux abricots secs.",
+   "why": "Semoule et pois chiches pour les glucides, poulet pour récupérer.",
+   "plate": {
+    "seed": 157,
+    "base": "#d9902a",
+    "half": "#f7e7b0",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 6,
+      "s": 11,
+      "c": "#b86a2a",
+      "r": 45
+     },
+     {
+      "k": "ring",
+      "n": 8,
+      "s": 5,
+      "c": "#ff8a2a",
+      "c2": "#ffb15e"
+     },
+     {
+      "k": "dot",
+      "n": 10,
+      "s": 4,
+      "c": "#e8c27a"
+     },
+     {
+      "k": "dot",
+      "n": 5,
+      "s": 4,
+      "c": "#c0602a"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "8",
+     "hauts de cuisse de poulet"
+    ],
+    [
+     "6",
+     "carottes"
+    ],
+    [
+     "2",
+     "oignons"
+    ],
+    [
+     "1 boîte",
+     "de pois chiches (400 g)"
+    ],
+    [
+     "100 g",
+     "abricots secs"
+    ],
+    [
+     "1 c. à s.",
+     "de ras el hanout doux et 1 c. à c. de cannelle"
+    ],
+    [
+     "60 cl",
+     "bouillon de volaille peu salé"
+    ],
+    [
+     "500 g",
+     "semoule moyenne"
+    ],
+    [
+     "",
+     "coriandre, citron"
+    ]
+   ],
+   "steps": [
+    "Dans une cocotte, faites dorer le poulet 8 min dans 2 c. à s. d'huile, côté peau d'abord. Réservez.",
+    "Faites fondre les oignons émincés 5 min, ajoutez les épices et remuez 1 min.",
+    "Remettez le poulet, ajoutez les carottes en gros tronçons, les abricots coupés en deux et le bouillon. Couvrez et laissez mijoter 45 min à feu doux.",
+    "Ajoutez les pois chiches rincés, 10 min de plus.",
+    "Préparez la semoule : versez le même volume d'eau bouillante, couvrez 5 min, puis égrainez à la fourchette avec un filet d'huile.",
+    "Servez. Pour les adultes : coriandre et un filet de citron."
+   ],
+   "baby": [
+    "Poulet effiloché sans peau, carottes fondantes, pois chiches écrasés, semoule."
+   ],
+   "kid": [
+    "Elle égraine la semoule à la fourchette."
+   ],
+   "dessert": [
+    "Yaourt & miel",
+    "Un yaourt nature avec un filet de miel (OK après 1 an)."
+   ],
+   "lunch": "Encore meilleur le lendemain. 3 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  }
+ ]
+}
