@@ -1157,5 +1157,13 @@
     "top": "#ffe800"
    }
   }
- ]
+ ],
+ "imposes": {
+  "lundi": "minestrone",
+  "mardi": "curry-poischiches",
+  "mercredi": "boulettes-spaghetti",
+  "jeudi": "saumon-celeri",
+  "samedi": "pizza-maison",
+  "dimanche": "hachis-patate-douce"
+ }
 }

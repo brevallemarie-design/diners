@@ -270,6 +270,15 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
 dialog#detail{padding:0;border:3px solid #15152a;border-radius:10px;width:min(980px,96vw);max-height:92vh;background:var(--bg);color:var(--ink)}
 dialog#detail::backdrop{background:rgba(0,0,0,.5)}
 dialog#detail .close{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:8px;background:var(--bg);border-bottom:3px solid var(--ink)}
+.wsw{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.wsw button{background:var(--bg);color:var(--ink);border:2px solid var(--ink)}
+.wsw button[aria-pressed=true]{background:#15152a;color:#ffe800;border-color:#15152a}
+.joker{display:inline-flex;align-items:center;gap:8px;background:#ff48b0;color:#15152a;border:2px solid #15152a;border-radius:8px;padding:8px 14px;min-height:44px;font:800 15px 'Work Sans',sans-serif;box-shadow:3px 3px 0 #15152a;cursor:pointer}
+.joker small{font-weight:600}
+.row .jk{font-size:13px;font-weight:800;color:var(--ink);background:#ff48b0;border-radius:4px;padding:0 6px}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:#15152a;color:#fff;border:2px solid #ffe800;border-radius:10px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;max-width:min(560px,92vw);box-shadow:6px 6px 0 #ff48b0}
+#toast[hidden]{display:none}
+#toast button{background:#ffe800;color:#15152a;border:0;padding:8px 14px}
 </style>
 </head>
 <body>
@@ -290,10 +299,10 @@ dialog#detail .close{position:sticky;top:0;z-index:2;display:flex;justify-conten
   <div class="wrap">
     <div>
       <h1>Nos dîners d'hiver</h1>
-      <p class="lead">Chaque semaine, 12 dîners de saison sont proposés. vous en choisissez 7, et la liste du marché se fait toute seule.</p>
+      <p class="lead">Chaque semaine, 6 dîners de saison pensés autour de vos runs, et le vendredi pour les restes. Un menu ne plaît pas ? Un joker, et il change.</p>
       <div class="facts">
-        <span class="chip">12 menus proposés</span>
-        <span class="chip">7 retenus</span>
+        <span class="chip">6 dîners par semaine</span>
+        <span class="chip">Joker si ça ne plaît pas</span>
         <span class="chip">Restes pour 2 midis</span>
         <span class="chip">Run mar, mer, jeu, dim</span>
       </div>
@@ -303,25 +312,12 @@ dialog#detail .close{position:sticky;top:0;z-index:2;display:flex;justify-conten
 </header>
 
 
-<section class="vote band" id="voter" aria-labelledby="vt">
-  <div class="wrap">
-    <h2 id="vt">Choisir les menus</h2>
-    <p class="lead2" id="vweek">Chargement des menus proposés…</p>
-    <p class="vstat" id="vstat"></p>
-    <div class="vgrid" id="vgrid"></div>
-    <div class="res" id="res" hidden>
-      <h3>Les 7 menus de la semaine</h3>
-      <p style="margin:8px 0 0">Je place les jours tout seul (féculents la veille des runs, récupération après) : changez-les si besoin, puis validez. Les menus validés passent dans « Ma semaine » et dans « Déjà faits ».</p>
-      <ol id="rank"></ol>
-      <div class="bar"><span class="msg" id="rmsg"></span><button type="button" class="ok" id="validate">Valider la semaine</button></div>
-    </div>
-  </div>
-</section>
 
 <section class="week band dots" id="semaine" aria-labelledby="wk">
   <div class="wrap">
     <h2 id="wk">Ma semaine</h2>
-    <p style="margin-top:10px;max-width:46em">Tous les dîners d'un coup d'œil. La veille d'un run, on fait le plein de féculents ; le soir d'un run, on récupère avec protéines et féculents. Touchez un jour pour ouvrir sa recette.</p>
+    <div class="wsw" id="wsw" role="group" aria-label="Choisir la semaine"></div>
+    <p style="margin-top:10px;max-width:46em">Les dîners sont fixés pour la semaine. Si un menu ne vous dit rien, ouvrez-le et touchez « Joker » : il est remplacé par un autre plat du même genre. La liste de courses suit.</p>
     <div class="sum" id="sum"></div>
   </div>
 </section>
@@ -344,6 +340,7 @@ dialog#detail .close{position:sticky;top:0;z-index:2;display:flex;justify-conten
     <div id="histlist"></div>
   </div>
 </section>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button type="button" id="tundo">Annuler</button></div>
 <dialog id="detail" aria-label="Recette"><div class="close"><button type="button" id="dclose">Fermer</button></div><div id="dbody"></div></dialog>
 
 <section class="friday band" id="vendredi">
@@ -556,7 +553,7 @@ function art(m,anchor){return `<article class="recipe" ${anchor?`id="${m.id}"`:'
    <div class="kicker">${m.day?m.day+' · ':''}${m.when} ${m.tag?`<span class="tag">${m.run?SHOE:''}${m.tag}</span>`:''}</div>
    <h2>${m.title}</h2>
    <p class="sub">${m.sub}</p>
-   <div class="meta"><span class="chip">${m.time}</span><span class="chip">4 adultes + 2 enfants</span>${anchor?`<button type="button" class="star" data-fav="${m.key}" aria-pressed="false">${STAR}<span>Coup de cœur</span></button>`:''}</div>
+   <div class="meta"><span class="chip">${m.time}</span><span class="chip">4 adultes + 2 enfants</span>${anchor?`<button type="button" class="star" data-fav="${m.key}" aria-pressed="false">${STAR}<span>Coup de cœur</span></button>`:''}${anchor&&m.joker?`<button type="button" class="joker" data-joker="${m.id}">Joker <small>changer ce menu</small></button>`:''}</div>
   </div>
   <div class="plate">${plate(m.plate,'100%')}</div>
  </div></div>
@@ -599,10 +596,10 @@ function renderWeek(list,label,isBase){
   document.getElementById('sum').innerHTML=`<p class="m" style="margin:0 0 6px;font-weight:800">${esc(label)}</p>`+week.map(d=>`<a class="row" data-row="${d.key||d.id}" href="#${d.id}" style="--c:${d.c||'#9a8b7d'}">
   <div class="d"><b>${d.day}</b><svg class="rowstar" viewBox="0 0 24 24" aria-label="Coup de cœur"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg>${runDays.includes(d.id)?`<span class="tag">${SHOE}Run</span>`:`<span class="tag off">Pas de run</span>`}</div>
   <div class="pl">${plate(d.plate||FRI,'100%')}</div>
-  <div class="t"><h3>${d.off?'Soir des restes':d.title}</h3><div class="m">${d.off?'Restes de la semaine, soupe de frigo, pain et fromage':`${d.time} · ${d.tag} · dessert : ${d.dessert[0].toLowerCase()}`}</div></div>
+  <div class="t"><h3>${d.off?'Soir des restes':d.title}</h3>${d.swapped?'<span class="jk">Joker</span>':''}<div class="m">${d.off?'Restes de la semaine, soupe de frigo, pain et fromage':`${d.time} · ${d.tag} · dessert : ${d.dessert[0].toLowerCase()}`}</div></div>
   <div class="k">${d.off?'<span>Repos pour tout le monde.</span>':`<span><i>Petite :</i> ${d.baby[0]}</span><span><i>Grande :</i> ${d.kid[0]}</span>`}</div>
 </a>`).join('');
-  TOC=[['voter','Choisir','#ff48b0'],['semaine','Ma semaine','#ffe800'],...week.filter(d=>!d.off).map(m=>[m.id,m.day,m.c]),['favoris','Coups de cœur','#ff48b0'],['historique','Déjà faits','#00a95c'],['reperes','Règles d\'or','#0078bf'],['courses','Liste complète','#ffe800']];
+  TOC=[['semaine','Ma semaine','#ffe800'],...week.filter(d=>!d.off).map(m=>[m.id,m.day,m.c]),['favoris','Coups de cœur','#ff48b0'],['historique','Déjà faits','#00a95c'],['reperes','Règles d\'or','#0078bf'],['courses','Liste complète','#ffe800']];
   if(week.find(d=>d.id==='vendredi'&&d.off))TOC.splice(TOC.findIndex(t=>t[0]==='samedi'),0,['vendredi','Vendredi','#ff48b0']);
   toc.innerHTML=TOC.map(([i,t,c])=>`<a href="#${i}" data-id="${i}" style="--c:${c}">${t}</a>`).join('');
   document.getElementById('recipes').innerHTML=list.map(m=>art(m,true)).join('');
@@ -634,81 +631,53 @@ hideDone.addEventListener('change',()=>{drawer.classList.toggle('hideDone',hideD
 document.getElementById('reset').addEventListener('click',()=>{done={};try{localStorage.removeItem(KEY)}catch(_){}upd()});
 renderWeek(BASE,BASEWEEK.titre,true);
 
-/* ---------- votes ---------- */
+/* ---------- semaines imposées + jokers ---------- */
 const CFG=window.DINERS_CONFIG||{};
 let sb=null;
 try{if(CFG.url&&CFG.key&&window.supabase)sb=window.supabase.createClient(CFG.url,CFG.key)}catch(e){sb=null}
-let PROP=null,CHOIX=[];
-const vgrid=document.getElementById('vgrid'),vstat=document.getElementById('vstat');
-function doneSet(){const s=new Map();BASE.forEach(m=>s.set(m.title,'21/12'));CHOIX.forEach(c=>{if(!PROP||c.semaine!==PROP.semaine)s.set(c.titre,c.semaine.split('-').reverse().slice(0,2).join('/'))});return s}
-function drawVotes(){
-  if(!PROP)return;
-  if(!PICK)initPick();
-  const ds=doneSet();
-  const typ={carbo:'Veille de run',recup:'Récup',both:'Veille et récup'};
-  vgrid.innerHTML=PROP.menus.map((m,i)=>{const on=PICK.has(m.id);return `<div class="vc ${on?'on':''}" style="--c:${PAL[i%PAL.length]}">
-   <div class="top"><div class="pl">${plate(m.plate,'100%')}</div><div><h3>${esc(m.title)}</h3><div class="m">${esc(m.time)} · ${esc(m.when)}</div></div></div>
-   <div class="badges"><span class="b">${typ[m.type]||''}</span>${ds.has(m.title)?`<span class="b done">Déjà fait le ${esc(ds.get(m.title))}</span>`:''}</div>
-   <div class="act"><button type="button" class="yes" data-m="${esc(m.id)}" aria-pressed="${on}">${on?'Retenu':'Retenir'}</button><button type="button" class="see" data-see="${i}">Voir</button></div>
-  </div>`}).join('');
-  vstat.textContent=`${PICK.size} menu${PICK.size>1?'s':''} retenu${PICK.size>1?'s':''} sur 7`+(sb?'':' · base de données pas encore branchée, choix gardé sur ce téléphone');
-  drawRank();
-}
-vgrid.addEventListener('click',e=>{
-  const s=e.target.closest('[data-see]');if(s){const m=PROP.menus[+s.dataset.see];document.getElementById('dbody').innerHTML=art({...m,c:PAL[+s.dataset.see%PAL.length],why:esc(m.why||'')},false);document.getElementById('detail').showModal();return}
-  const b=e.target.closest('button[data-m]');if(!b)return;const id=b.dataset.m;
-  if(PICK.has(id))PICK.delete(id);else{if(PICK.size>=7){vstat.textContent='Déjà 7 menus retenus : retirez-en un d\'abord.';return}PICK.add(id)}
-  DAYOF=assign([...PICK]);drawVotes();
-});
+let WEEKS=[],CHOIX=[],CUR='base',LAST=null;
+const PREF={lundi:'carbo',mardi:'both',mercredi:'both',jeudi:'recup',samedi:'carbo',dimanche:'recup'};
+const fmt=w=>{const[y,m,d]=w.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
+function todayISO(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`}
+function assignOf(W){const rows=CHOIX.filter(c=>c.semaine===W.semaine);if(rows.length){const a={};rows.forEach(c=>{if(W.menus.find(m=>m.id===c.menu_id))a[c.jour]=c.menu_id});if(Object.keys(a).length===Object.keys(W.imposes).length)return a}return{...W.imposes}}
+function weekList(W){const a=assignOf(W);return DAYS.filter(d=>a[d]).map(d=>{const rec=W.menus.find(m=>m.id===a[d]);return{...asDay(rec,d),c:PAL[DAYS.indexOf(d)],joker:true,swapped:W.imposes[d]!==a[d]}})}
+function show(id){CUR=id;try{localStorage.setItem('diners-semaine-vue',id)}catch(_){}
+  document.querySelectorAll('#wsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===id));
+  if(id==='base')renderWeek(BASE,BASEWEEK.titre,true);else{const W=WEEKS.find(x=>x.semaine===id);renderWeek(weekList(W),W.titre,false)}}
+function drawSwitch(){const el=document.getElementById('wsw');
+  el.innerHTML=[`<button type="button" data-w="base">Semaine du 21 décembre</button>`,...WEEKS.map(W=>`<button type="button" data-w="${esc(W.semaine)}">Semaine du ${esc(fmt(W.semaine))}</button>`)].join('');
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.w)))}
+async function save(W,a){const rows=Object.entries(a).map(([jour,id])=>({semaine:W.semaine,menu_id:id,titre:W.menus.find(m=>m.id===id).title,jour,maj:new Date().toISOString()}));
+  CHOIX=CHOIX.filter(c=>c.semaine!==W.semaine).concat(rows);
+  if(sb){const x=await sb.from('choix').delete().eq('semaine',W.semaine);const y=x.error?x:await sb.from('choix').insert(rows);if(y.error)toast('Le changement n\'a pas été enregistré sur l\'autre téléphone. Vérifiez la connexion.',false)}
+  else{try{localStorage.setItem('diners-choix',JSON.stringify(CHOIX))}catch(_){}}}
+let tt=null;
+function toast(t,undo){const el=document.getElementById('toast');document.getElementById('tmsg').textContent=t;document.getElementById('tundo').hidden=!undo;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,8000)}
+const tried={};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-joker]');if(!b)return;
+  const W=WEEKS.find(x=>x.semaine===CUR);if(!W)return;const day=b.dataset.joker,a=assignOf(W),curId=a[day],cur=W.menus.find(m=>m.id===curId);
+  const used=new Set(Object.values(a));tried[W.semaine+day]=tried[W.semaine+day]||new Set([W.imposes[day]]);tried[W.semaine+day].add(curId);
+  let pool=W.menus.filter(m=>!used.has(m.id)&&m.when===cur.when);
+  if(!pool.length){toast('Plus de joker disponible pour ce jour.',false);return}
+  let fresh=pool.filter(m=>!tried[W.semaine+day].has(m.id));if(!fresh.length){tried[W.semaine+day]=new Set([curId]);fresh=pool}
+  fresh.sort((x,y)=>((y.type===PREF[day]||y.type==='both')-(x.type===PREF[day]||x.type==='both'))||W.menus.indexOf(x)-W.menus.indexOf(y));
+  const next=fresh[0];LAST={W,a:{...a}};const na={...a,[day]:next.id};
+  await save(W,na);show(W.semaine);document.getElementById(day)?.scrollIntoView();
+  toast(`${DAYN[day]} : ${next.title}`,true)});
+document.getElementById('tundo').addEventListener('click',async()=>{if(!LAST)return;const{W,a}=LAST;LAST=null;await save(W,a);show(W.semaine);document.getElementById('toast').hidden=true});
 document.getElementById('dclose').addEventListener('click',()=>document.getElementById('detail').close());
-
-/* ranking + day assignment */
-let PICK=null,DAYOF={};
-const PREF={lundi:'carbo',mardi:'both',mercredi:'both',jeudi:'recup',vendredi:'any',samedi:'carbo',dimanche:'recup'};
-function assign(ids){const left=[...ids],res={};
-  const order=['samedi','dimanche','lundi','mardi','mercredi','jeudi','vendredi'];
-  for(const d of order){if(!left.length)break;const we=d==='samedi'||d==='dimanche';
-    const sc=id=>{const m=PROP.menus.find(x=>x.id===id);return (((m.when==='Week-end')===we)?4:0)+((m.type===PREF[d]||m.type==='both'||PREF[d]==='any')?2:0)+(PREF[d]==='both'&&m.type!=='both'?1:0)};
-    left.sort((a,b)=>sc(b)-sc(a));res[left.shift()]=d}
-  return res}
-function initPick(){const chosen=CHOIX.filter(c=>c.semaine===PROP.semaine);PICK=new Set(chosen.map(c=>c.menu_id));DAYOF=chosen.length?Object.fromEntries(chosen.map(c=>[c.menu_id,c.jour])):{}}
-function drawRank(){
-  const res=document.getElementById('res');res.hidden=PICK.size===0;
-  const chosen=CHOIX.filter(c=>c.semaine===PROP.semaine);
-  const list=[...PICK].sort((x,y)=>DAYS.indexOf(DAYOF[x])-DAYS.indexOf(DAYOF[y]));
-  document.getElementById('rank').innerHTML=list.map(id=>{const m=PROP.menus.find(x=>x.id===id);return `<li><input type="checkbox" data-pick="${esc(id)}" checked aria-label="Garder ${esc(m.title)}"><span><b>${esc(m.title)}</b><br><span class="sc">${esc(m.when)}</span></span><select data-day="${esc(id)}" aria-label="Jour">${DAYS.map(d=>`<option value="${d}" ${DAYOF[id]===d?'selected':''}>${DAYN[d]}</option>`).join('')}</select></li>`}).join('');
-  const n=PICK.size,days=[...PICK].map(id=>DAYOF[id]),dup=days.length!==new Set(days).size;
-  const btn=document.getElementById('validate');btn.disabled=n!==7||dup;
-  document.getElementById('rmsg').textContent=n!==7?`Encore ${7-n} menu${7-n>1?'s':''} à retenir`:dup?'Deux menus ont le même jour':chosen.length?'Semaine validée. Vous pouvez encore la modifier.':'Prêt à valider';
-}
-document.getElementById('rank').addEventListener('change',e=>{const p=e.target.dataset.pick,d=e.target.dataset.day;
-  if(p&&!e.target.checked){PICK.delete(p);DAYOF=assign([...PICK]);drawVotes();return}
-  if(d){DAYOF[d]=e.target.value;drawRank()}});
-document.getElementById('validate').addEventListener('click',async()=>{
-  const rows=[...PICK].map(id=>{const m=PROP.menus.find(x=>x.id===id);return{semaine:PROP.semaine,menu_id:id,titre:m.title,jour:DAYOF[id],maj:new Date().toISOString()}});
-  const msg=document.getElementById('rmsg');msg.textContent='Enregistrement…';
-  if(sb){const a=await sb.from('choix').delete().eq('semaine',PROP.semaine);const b=a.error?a:await sb.from('choix').insert(rows);if(b.error){msg.textContent='Pas enregistré. Vérifiez la connexion et réessayez.';return}}
-  else{try{localStorage.setItem('diners-choix',JSON.stringify(CHOIX.filter(c=>c.semaine!==PROP.semaine).concat(rows)))}catch(_){}}
-  CHOIX=CHOIX.filter(c=>c.semaine!==PROP.semaine).concat(rows);applyChoice();drawHist();drawVotes();location.hash='#semaine';
-});
-function applyChoice(){const chosen=CHOIX.filter(c=>c.semaine===PROP.semaine);if(chosen.length!==7)return;
-  const list=DAYS.map(d=>{const c=chosen.find(x=>x.jour===d);if(!c)return null;const rec=PROP.menus.find(m=>m.id===c.menu_id);return rec?{...asDay(rec,d),c:PAL[DAYS.indexOf(d)]}:null}).filter(Boolean);
-  renderWeek(list,PROP.titre,false)}
-function drawHist(){const byW={};CHOIX.forEach(c=>(byW[c.semaine]=byW[c.semaine]||[]).push(c));
-  const weeks=Object.keys(byW).sort().reverse();
-  document.getElementById('histlist').innerHTML=weeks.map(w=>`<div class="hweek"><h3>Semaine du ${esc(w.split('-').reverse().join('/'))}</h3><ul>${byW[w].sort((a,b)=>DAYS.indexOf(a.jour)-DAYS.indexOf(b.jour)).map(c=>`<li>${esc(DAYN[c.jour]||'')} : ${esc(c.titre)}</li>`).join('')}</ul></div>`).join('')+`<div class="hweek"><h3>${BASEWEEK.titre}</h3><ul>${BASE.map(m=>`<li>${m.day} : ${m.title}</li>`).join('')}</ul></div>`}
-
+function drawHist(){const items=[...WEEKS].filter(W=>W.semaine<=todayISO()||CHOIX.some(c=>c.semaine===W.semaine)).sort((x,y)=>y.semaine.localeCompare(x.semaine));
+  document.getElementById('histlist').innerHTML=items.map(W=>`<div class="hweek"><h3>Semaine du ${esc(fmt(W.semaine))}</h3><ul>${weekList(W).map(m=>`<li>${m.day} : ${esc(m.title)}</li>`).join('')}</ul></div>`).join('')+`<div class="hweek"><h3>${BASEWEEK.titre}</h3><ul>${BASE.map(m=>`<li>${m.day} : ${m.title}</li>`).join('')}</ul></div>`}
 async function boot(){
-  try{const idx=await (await fetch('semaines/index.json',{cache:'no-cache'})).json();PROP=await (await fetch('semaines/'+idx.courante+'.json',{cache:'no-cache'})).json()}
-  catch(e){document.getElementById('vweek').textContent='Les menus proposés ne se sont pas chargés. Vérifiez la connexion.';return}
-  document.getElementById('vweek').textContent=`${PROP.titre} : 12 dîners proposés (8 de semaine, 4 de week-end). Touchez « Retenir » sur les 7 qui vous font envie.`;
-  if(sb){
-    const c=await sb.from('choix').select('*');
-    if(c.error)vstat.textContent='Impossible de joindre la base de données pour le moment.';
-    CHOIX=c.data||[];
-    sb.channel('diners').on('postgres_changes',{event:'*',schema:'public',table:'choix'},async()=>{const c2=await sb.from('choix').select('*');if(!c2.error){CHOIX=c2.data;PICK=null;applyChoice();drawHist();drawVotes()}}).subscribe();
-  }else{try{CHOIX=JSON.parse(localStorage.getItem('diners-choix'))||[]}catch(_){}}
-  drawVotes();applyChoice();drawHist();
+  try{const idx=await (await fetch('semaines/index.json',{cache:'no-cache'})).json();const list=idx.semaines||[idx.courante];
+    WEEKS=(await Promise.all(list.map(async w=>{try{return await (await fetch('semaines/'+w+'.json',{cache:'no-cache'})).json()}catch(_){return null}}))).filter(W=>W&&W.imposes)}catch(e){WEEKS=[]}
+  if(sb){const c=await sb.from('choix').select('*');CHOIX=c.data||[];
+    sb.channel('diners').on('postgres_changes',{event:'*',schema:'public',table:'choix'},async()=>{const c2=await sb.from('choix').select('*');if(!c2.error){CHOIX=c2.data;if(CUR!=='base')show(CUR);drawHist()}}).subscribe()}
+  else{try{CHOIX=JSON.parse(localStorage.getItem('diners-choix'))||[]}catch(_){}}
+  drawSwitch();
+  let v=null;try{v=localStorage.getItem('diners-semaine-vue')}catch(_){}
+  const t=todayISO(),auto=[...WEEKS].reverse().find(W=>W.semaine<=t);
+  show(v&&(v==='base'||WEEKS.some(W=>W.semaine===v))?v:auto?auto.semaine:'base');drawHist();
 }
 drawHist();boot();
 /* coups de cœur */
