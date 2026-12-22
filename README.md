@@ -1,6 +1,6 @@
 # Nos dîners d'hiver
 
-Appli familiale de menus : chaque semaine, 12 dîners proposés, Papa et Maman votent, 7 sont retenus.
+Appli familiale de menus : chaque semaine, 12 dîners proposés, vous en retenez 7 directement dans l’appli.
 
 - `index.html` : l'appli (page unique).
 - `semaines/AAAA-MM-JJ.json` : les 12 menus proposés pour la semaine qui commence ce lundi-là.
