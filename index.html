@@ -227,6 +227,18 @@ ol.steps li::before{border-radius:6px;background:#15152a;color:#fff;font-size:17
 .fav-card b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:17px;line-height:1.15}
 .fav-card small{color:var(--soft);font-size:14px}
 .fav-card .pl{width:64px;flex:none}
+.frigo{background:#00a95c;color:#15152a}
+.fbox{margin-top:20px;max-width:720px;background:var(--card);color:var(--ink);border:3px solid #15152a;border-radius:10px;box-shadow:6px 6px 0 #15152a;padding:18px}
+.flab{display:block;font-weight:800;margin:14px 0 8px}.fbox .flab:first-child{margin-top:0}
+#fing{width:100%;box-sizing:border-box;font:500 17px 'Work Sans',sans-serif;padding:12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchips button{font:700 15px 'Work Sans',sans-serif;min-height:40px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.fchips button[aria-pressed=true],.fchips button[aria-checked=true]{background:#15152a;color:#ffe800;border-color:#15152a}
+.fact{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.fbtn{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:2px solid #15152a;border-radius:8px;background:#ff48b0;color:#15152a;font:800 16px 'Work Sans',sans-serif;text-decoration:none;box-shadow:3px 3px 0 #15152a;cursor:pointer}
+.fbtn.alt{background:#ffe800}
+.fnote{font-size:14px;margin:12px 0 0;color:var(--soft)}
+.frigo h2,.frigo>.wrap>p{color:#15152a}
 .empty{border:3px dashed var(--ink);border-radius:10px;padding:18px;margin-top:20px;max-width:640px}
 .lunch{margin-top:16px;border:3px solid var(--ink);border-radius:10px;padding:14px 18px;background:var(--card);display:flex;gap:14px;align-items:center;box-shadow:6px 6px 0 #0078bf}.lunch svg{flex:none;width:48px;height:48px}.lunch p{margin:0}
 .vote{background:#15152a;color:#fff}
@@ -332,6 +344,26 @@ dialog#detail .close{position:sticky;top:0;z-index:2;display:flex;justify-conten
   </div>
 </section>
 
+
+<section class="frigo band" id="frigo" aria-labelledby="fg">
+  <div class="wrap">
+    <h2 id="fg">Ce qu'il me reste</h2>
+    <p style="margin-top:10px;max-width:46em">Tapez ce qui traîne dans le frigo, cochez ce que vous avez au placard, et Claude vous écrit une recette sur mesure avec vos restes. Il n'ajoute que 2 ou 3 choses du placard, rien à acheter.</p>
+    <div class="fbox">
+      <label class="flab" for="fing">Mes restes</label>
+      <textarea id="fing" rows="3" placeholder="Ex. : pâtes, une poignée de tomates cerises, épinards surgelés, 2 pavés de cabillaud"></textarea>
+      <p class="flab" id="fpl">Au placard (Claude peut en prendre 2 ou 3)</p>
+      <div class="fchips" id="fpantry" role="group" aria-labelledby="fpl"></div>
+      <p class="flab" id="fsl">Ce soir</p>
+      <div class="fchips" id="fsoir" role="radiogroup" aria-labelledby="fsl"></div>
+      <div class="fact">
+        <a id="fgo" class="fbtn" href="https://claude.ai/new" target="_blank" rel="noopener">Demander à Claude</a>
+        <button type="button" id="fcopy" class="fbtn alt">Copier la demande</button>
+      </div>
+      <p class="fnote" id="fmsg" role="status">Le bouton ouvre Claude avec la demande déjà écrite : il ne reste qu'à l'envoyer. Si la demande n'apparaît pas, touchez « Copier la demande » puis collez-la dans Claude.</p>
+    </div>
+  </div>
+</section>
 
 <main id="recipes"></main>
 
@@ -602,7 +634,7 @@ function renderWeek(list,label,isBase){
   <div class="t"><h3>${d.off?'Soir des restes':d.title}</h3>${d.swapped?'<span class="jk">Changé</span>':''}${d.joker?`<button type="button" class="rjk" data-joker="${d.id}" aria-label="Joker : changer le menu du ${d.day}">${JKI}Joker</button>`:''}<div class="m">${d.off?'Restes de la semaine, soupe de frigo, pain et fromage':`${d.time} · ${d.tag} · dessert : ${d.dessert[0].toLowerCase()}`}</div></div>
   <div class="k">${d.off?'<span>Repos pour tout le monde.</span>':`<span><i>Petite :</i> ${d.baby[0]}</span><span><i>Grande :</i> ${d.kid[0]}</span>`}</div>
 </a>`).join('');
-  TOC=[['semaine','Ma semaine','#ffe800'],...week.filter(d=>!d.off).map(m=>[m.id,m.day,m.c]),['favoris','Coups de cœur','#ff48b0'],['historique','Déjà faits','#00a95c'],['reperes','Règles d\'or','#0078bf'],['courses','Liste complète','#ffe800']];
+  TOC=[['semaine','Ma semaine','#ffe800'],...week.filter(d=>!d.off).map(m=>[m.id,m.day,m.c]),['frigo','Mon frigo','#00a95c'],['favoris','Coups de cœur','#ff48b0'],['historique','Déjà faits','#00a95c'],['reperes','Règles d\'or','#0078bf'],['courses','Liste complète','#ffe800']];
   if(week.find(d=>d.id==='vendredi'&&d.off))TOC.splice(TOC.findIndex(t=>t[0]==='samedi'),0,['vendredi','Vendredi','#ff48b0']);
   toc.innerHTML=TOC.map(([i,t,c])=>`<a href="#${i}" data-id="${i}" style="--c:${c}">${t}</a>`).join('');
   document.getElementById('recipes').innerHTML=list.map(m=>art(m,true)).join('');
@@ -704,6 +736,41 @@ function drawFavs(){
   box.innerHTML='<div class="favlist">'+ids.map(id=>{const f=favs[id],m=M.find(x=>x.key===id);return `<a class="fav-card" href="${m?'#'+m.id:'#favoris'}" style="--c:${m?m.c:'#ffe800'}">${m?`<div class="pl">${plate(m.plate,'100%')}</div>`:''}<div><b>${esc(f.t)}</b><small>${esc(f.d)}${f.at?' · ajouté le '+esc(f.at):''}</small></div></a>`}).join('')+'</div>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.star[data-fav]');if(!b)return;const id=b.dataset.fav,m=M.find(x=>x.key===id);if(favs[id])delete favs[id];else{const n=new Date();favs[id]={t:m.title,d:m.day+' · '+m.when,at:n.toLocaleDateString('fr-FR')}}try{localStorage.setItem(FKEY,JSON.stringify(favs))}catch(_){}drawFavs()});
+
+/* ce qu'il me reste */
+(function(){
+const PANTRY=['Ail','Oignon','Échalote','Carottes','Citron','Piment d\'Espelette','Fromage blanc','Crème fraîche','Parmesan','Œufs','Herbes (persil, ciboulette)','Épices (cumin, curry)','Lait de coco','Moutarde','Pain rassis'];
+const SOIR=[['run','Jour de run'],['veille','Veille de run'],['repos','Jour de repos']];
+const K='diners-frigo-v1';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(_){}
+st.p=st.p||['Ail','Oignon','Carottes','Piment d\'Espelette','Fromage blanc'];st.s=st.s||'repos';
+const ing=document.getElementById('fing'),pan=document.getElementById('fpantry'),soir=document.getElementById('fsoir'),go=document.getElementById('fgo'),msg=document.getElementById('fmsg');
+ing.value=st.i||'';
+function keep(){st.i=ing.value;try{localStorage.setItem(K,JSON.stringify(st))}catch(_){}}
+function draw(){pan.innerHTML=PANTRY.map(x=>`<button type="button" aria-pressed="${st.p.includes(x)}">${esc(x)}</button>`).join('');
+  soir.innerHTML=SOIR.map(([k,t])=>`<button type="button" role="radio" data-s="${k}" aria-checked="${st.s===k}">${t}</button>`).join('');link()}
+function prompt(){const rest=ing.value.trim().replace(/\s*\n+\s*/g,', ');
+  const s={run:"j'ai couru aujourd'hui : il faut un plat qui aide à récupérer (protéines + légumes, un peu de féculents)",veille:"je cours demain : un plat avec une bonne part de féculents, digeste, pas trop gras",repos:"pas de course aujourd'hui ni demain : un plat équilibré"}[st.s];
+  return `Je prépare le dîner de ce soir pour ma famille : 2 adultes, une fille de 4 ans et une fille de 1 an qui mange en petits morceaux. Je veux aussi 2 parts de restes pour les déjeuners du lendemain, donc des quantités pour 4 adultes + 2 enfants.
+
+Ce qu'il me reste dans le frigo : ${rest||'(à compléter)'}.
+Au placard, j'ai aussi : ${st.p.join(', ')||'rien de particulier'}. Et toujours sel, poivre, huile d'olive et beurre.
+
+Propose-moi UNE recette vraiment bonne, construite autour de mes restes. Tu peux ajouter au maximum 2 ou 3 éléments de mon placard pour la relever, rien que je doive acheter. Temps : 30 minutes maximum. Contexte : ${s}.
+
+Donne-moi :
+1. Le titre et une phrase qui donne envie.
+2. Les ingrédients avec les quantités (en précisant ce qui vient du placard).
+3. Les étapes numérotées, très détaillées : taille de coupe, temps, feu, signes de cuisson, dans l'ordre où je dois les faire.
+4. L'adaptation pour la petite de 1 an (morceaux, sel, épices) et pour la grande de 4 ans.
+5. Comment garder et réchauffer les restes pour le midi.`}
+function link(){go.href='https://claude.ai/new?q='+encodeURIComponent(prompt())}
+ing.addEventListener('input',()=>{keep();link()});
+pan.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.textContent;st.p=st.p.includes(x)?st.p.filter(y=>y!==x):st.p.concat(x);keep();draw()});
+soir.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.s=b.dataset.s;keep();draw()});
+go.addEventListener('click',e=>{if(!ing.value.trim()){e.preventDefault();msg.textContent='Écrivez d\'abord ce qu\'il vous reste.';ing.focus();return}link()});
+document.getElementById('fcopy').addEventListener('click',async()=>{const t=prompt();try{await navigator.clipboard.writeText(t);msg.textContent='Demande copiée. Ouvrez Claude et collez-la.'}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');msg.textContent='Demande copiée. Ouvrez Claude et collez-la.'}catch(__){msg.textContent='Copie impossible ici.'}a.remove()}});
+draw();
+})();
 drawFavs();
 addEventListener('claude:export',e=>e.detail.setRows('#shop',S.flatMap(([name,,items],si)=>items.map(([t,q],ii)=>({'Étal':name,'Produit':t,'Quantité':q,'Dans le panier':done[`c-${si}-${ii}`]?'oui':'non'})))));
 }
