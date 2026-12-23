@@ -275,6 +275,8 @@ dialog#detail .close{position:sticky;top:0;z-index:2;display:flex;justify-conten
 .wsw button[aria-pressed=true]{background:#15152a;color:#ffe800;border-color:#15152a}
 .joker{display:inline-flex;align-items:center;gap:8px;background:#ff48b0;color:#15152a;border:2px solid #15152a;border-radius:8px;padding:8px 14px;min-height:44px;font:800 15px 'Work Sans',sans-serif;box-shadow:3px 3px 0 #15152a;cursor:pointer}
 .joker small{font-weight:600}
+.rjk{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;background:#ff48b0;color:#15152a;border:2px solid #15152a;border-radius:8px;padding:6px 12px;min-height:40px;font:800 14px 'Work Sans',sans-serif;box-shadow:2px 2px 0 #15152a;cursor:pointer}.rjk svg{width:16px;height:16px}
+.joker svg{width:18px;height:18px}
 .row .jk{font-size:13px;font-weight:800;color:var(--ink);background:#ff48b0;border-radius:4px;padding:0 6px}
 #toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:#15152a;color:#fff;border:2px solid #ffe800;border-radius:10px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;max-width:min(560px,92vw);box-shadow:6px 6px 0 #ff48b0}
 #toast[hidden]{display:none}
@@ -317,7 +319,7 @@ dialog#detail .close{position:sticky;top:0;z-index:2;display:flex;justify-conten
   <div class="wrap">
     <h2 id="wk">Ma semaine</h2>
     <div class="wsw" id="wsw" role="group" aria-label="Choisir la semaine"></div>
-    <p style="margin-top:10px;max-width:46em">Les dîners sont fixés pour la semaine. Si un menu ne vous dit rien, ouvrez-le et touchez « Joker » : il est remplacé par un autre plat du même genre. La liste de courses suit.</p>
+    <p style="margin-top:10px;max-width:46em">Les dîners sont fixés pour la semaine. Si un menu ne vous dit rien, touchez « Joker » sur sa ligne ou sur sa page : il est remplacé par un autre plat du même genre. La liste de courses suit.</p>
     <div class="sum" id="sum"></div>
   </div>
 </section>
@@ -542,6 +544,7 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8
 const FRI={seed:3,base:'#e9e1d8',food:[{k:'chunk',n:8,s:8,c:'#c9b9a8'},{k:'leaf',n:6,s:6,c:'#9bb58a'}]};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function dayTag(d){const i=DAYS.indexOf(d),run=runDays.includes(d),next=runDays.includes(DAYS[(i+1)%7]);return{run,tag:run&&next?'Récup et veille de run':run?'Récup':next?'Veille de run':'Pas de run'}}
+const JKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>';
 const BASE=M.map(m=>({...m,key:m.id}));
 const BASEWEEK={titre:'Semaine du 21 décembre',ids:BASE.map(m=>m.title)};
 /* turns a proposed recipe + chosen day into a page item */
@@ -553,7 +556,7 @@ function art(m,anchor){return `<article class="recipe" ${anchor?`id="${m.id}"`:'
    <div class="kicker">${m.day?m.day+' · ':''}${m.when} ${m.tag?`<span class="tag">${m.run?SHOE:''}${m.tag}</span>`:''}</div>
    <h2>${m.title}</h2>
    <p class="sub">${m.sub}</p>
-   <div class="meta"><span class="chip">${m.time}</span><span class="chip">4 adultes + 2 enfants</span>${anchor?`<button type="button" class="star" data-fav="${m.key}" aria-pressed="false">${STAR}<span>Coup de cœur</span></button>`:''}${anchor&&m.joker?`<button type="button" class="joker" data-joker="${m.id}">Joker <small>changer ce menu</small></button>`:''}</div>
+   <div class="meta"><span class="chip">${m.time}</span><span class="chip">4 adultes + 2 enfants</span>${anchor?`<button type="button" class="star" data-fav="${m.key}" aria-pressed="false">${STAR}<span>Coup de cœur</span></button>`:''}${anchor&&m.joker?`<button type="button" class="joker" data-joker="${m.id}">${JKI}Joker <small>changer ce menu</small></button>`:''}</div>
   </div>
   <div class="plate">${plate(m.plate,'100%')}</div>
  </div></div>
@@ -596,7 +599,7 @@ function renderWeek(list,label,isBase){
   document.getElementById('sum').innerHTML=`<p class="m" style="margin:0 0 6px;font-weight:800">${esc(label)}</p>`+week.map(d=>`<a class="row" data-row="${d.key||d.id}" href="#${d.id}" style="--c:${d.c||'#9a8b7d'}">
   <div class="d"><b>${d.day}</b><svg class="rowstar" viewBox="0 0 24 24" aria-label="Coup de cœur"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg>${runDays.includes(d.id)?`<span class="tag">${SHOE}Run</span>`:`<span class="tag off">Pas de run</span>`}</div>
   <div class="pl">${plate(d.plate||FRI,'100%')}</div>
-  <div class="t"><h3>${d.off?'Soir des restes':d.title}</h3>${d.swapped?'<span class="jk">Joker</span>':''}<div class="m">${d.off?'Restes de la semaine, soupe de frigo, pain et fromage':`${d.time} · ${d.tag} · dessert : ${d.dessert[0].toLowerCase()}`}</div></div>
+  <div class="t"><h3>${d.off?'Soir des restes':d.title}</h3>${d.swapped?'<span class="jk">Changé</span>':''}${d.joker?`<button type="button" class="rjk" data-joker="${d.id}" aria-label="Joker : changer le menu du ${d.day}">${JKI}Joker</button>`:''}<div class="m">${d.off?'Restes de la semaine, soupe de frigo, pain et fromage':`${d.time} · ${d.tag} · dessert : ${d.dessert[0].toLowerCase()}`}</div></div>
   <div class="k">${d.off?'<span>Repos pour tout le monde.</span>':`<span><i>Petite :</i> ${d.baby[0]}</span><span><i>Grande :</i> ${d.kid[0]}</span>`}</div>
 </a>`).join('');
   TOC=[['semaine','Ma semaine','#ffe800'],...week.filter(d=>!d.off).map(m=>[m.id,m.day,m.c]),['favoris','Coups de cœur','#ff48b0'],['historique','Déjà faits','#00a95c'],['reperes','Règles d\'or','#0078bf'],['courses','Liste complète','#ffe800']];
@@ -639,13 +642,18 @@ let WEEKS=[],CHOIX=[],CUR='base',LAST=null;
 const PREF={lundi:'carbo',mardi:'both',mercredi:'both',jeudi:'recup',samedi:'carbo',dimanche:'recup'};
 const fmt=w=>{const[y,m,d]=w.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
 function todayISO(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`}
+const BASE_ID='2026-12-21';
+function baseWeek(jokers){const T={lundi:'carbo',mardi:'both',mercredi:'both',jeudi:'recup',samedi:'carbo',dimanche:'recup'};
+  const imp={};BASE.forEach(m=>imp[m.id]=m.id);
+  return{semaine:BASE_ID,titre:BASEWEEK.titre,imposes:imp,base:true,menus:BASE.map(m=>({...m,type:m.type||T[m.id]})).concat(jokers)}}
 function assignOf(W){const rows=CHOIX.filter(c=>c.semaine===W.semaine);if(rows.length){const a={};rows.forEach(c=>{if(W.menus.find(m=>m.id===c.menu_id))a[c.jour]=c.menu_id});if(Object.keys(a).length===Object.keys(W.imposes).length)return a}return{...W.imposes}}
 function weekList(W){const a=assignOf(W);return DAYS.filter(d=>a[d]).map(d=>{const rec=W.menus.find(m=>m.id===a[d]);return{...asDay(rec,d),c:PAL[DAYS.indexOf(d)],joker:true,swapped:W.imposes[d]!==a[d]}})}
 function show(id){CUR=id;try{localStorage.setItem('diners-semaine-vue',id)}catch(_){}
   document.querySelectorAll('#wsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===id));
-  if(id==='base')renderWeek(BASE,BASEWEEK.titre,true);else{const W=WEEKS.find(x=>x.semaine===id);renderWeek(weekList(W),W.titre,false)}}
+  const W=WEEKS.find(x=>x.semaine===id);if(!W){renderWeek(BASE,BASEWEEK.titre,true);return}
+  const L=weekList(W);renderWeek(L,W.titre,!!W.base&&!L.some(m=>m.swapped))}
 function drawSwitch(){const el=document.getElementById('wsw');
-  el.innerHTML=[`<button type="button" data-w="base">Semaine du 21 décembre</button>`,...WEEKS.map(W=>`<button type="button" data-w="${esc(W.semaine)}">Semaine du ${esc(fmt(W.semaine))}</button>`)].join('');
+  el.innerHTML=[...WEEKS.map(W=>`<button type="button" data-w="${esc(W.semaine)}">Semaine du ${esc(fmt(W.semaine))}</button>`)].join('');
   el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.w)))}
 async function save(W,a){const rows=Object.entries(a).map(([jour,id])=>({semaine:W.semaine,menu_id:id,titre:W.menus.find(m=>m.id===id).title,jour,maj:new Date().toISOString()}));
   CHOIX=CHOIX.filter(c=>c.semaine!==W.semaine).concat(rows);
@@ -654,7 +662,7 @@ async function save(W,a){const rows=Object.entries(a).map(([jour,id])=>({semaine
 let tt=null;
 function toast(t,undo){const el=document.getElementById('toast');document.getElementById('tmsg').textContent=t;document.getElementById('tundo').hidden=!undo;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,8000)}
 const tried={};
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-joker]');if(!b)return;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-joker]');if(!b)return;e.preventDefault();e.stopPropagation();const inSum=!!b.closest('#sum');
   const W=WEEKS.find(x=>x.semaine===CUR);if(!W)return;const day=b.dataset.joker,a=assignOf(W),curId=a[day],cur=W.menus.find(m=>m.id===curId);
   const used=new Set(Object.values(a));tried[W.semaine+day]=tried[W.semaine+day]||new Set([W.imposes[day]]);tried[W.semaine+day].add(curId);
   let pool=W.menus.filter(m=>!used.has(m.id)&&m.when===cur.when);
@@ -662,24 +670,27 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-joke
   let fresh=pool.filter(m=>!tried[W.semaine+day].has(m.id));if(!fresh.length){tried[W.semaine+day]=new Set([curId]);fresh=pool}
   fresh.sort((x,y)=>((y.type===PREF[day]||y.type==='both')-(x.type===PREF[day]||x.type==='both'))||W.menus.indexOf(x)-W.menus.indexOf(y));
   const next=fresh[0];LAST={W,a:{...a}};const na={...a,[day]:next.id};
-  await save(W,na);show(W.semaine);document.getElementById(day)?.scrollIntoView();
+  await save(W,na);const y=scrollY;show(W.semaine);if(inSum)scrollTo(0,y);else document.getElementById(day)?.scrollIntoView();
   toast(`${DAYN[day]} : ${next.title}`,true)});
 document.getElementById('tundo').addEventListener('click',async()=>{if(!LAST)return;const{W,a}=LAST;LAST=null;await save(W,a);show(W.semaine);document.getElementById('toast').hidden=true});
 document.getElementById('dclose').addEventListener('click',()=>document.getElementById('detail').close());
 function drawHist(){const items=[...WEEKS].filter(W=>W.semaine<=todayISO()||CHOIX.some(c=>c.semaine===W.semaine)).sort((x,y)=>y.semaine.localeCompare(x.semaine));
-  document.getElementById('histlist').innerHTML=items.map(W=>`<div class="hweek"><h3>Semaine du ${esc(fmt(W.semaine))}</h3><ul>${weekList(W).map(m=>`<li>${m.day} : ${esc(m.title)}</li>`).join('')}</ul></div>`).join('')+`<div class="hweek"><h3>${BASEWEEK.titre}</h3><ul>${BASE.map(m=>`<li>${m.day} : ${m.title}</li>`).join('')}</ul></div>`}
+  document.getElementById('histlist').innerHTML=items.map(W=>`<div class="hweek"><h3>Semaine du ${esc(fmt(W.semaine))}</h3><ul>${weekList(W).map(m=>`<li>${m.day} : ${esc(m.title)}</li>`).join('')}</ul></div>`).join('')}
 async function boot(){
   try{const idx=await (await fetch('semaines/index.json',{cache:'no-cache'})).json();const list=idx.semaines||[idx.courante];
     WEEKS=(await Promise.all(list.map(async w=>{try{return await (await fetch('semaines/'+w+'.json',{cache:'no-cache'})).json()}catch(_){return null}}))).filter(W=>W&&W.imposes)}catch(e){WEEKS=[]}
+  if(!WEEKS.some(W=>W.semaine===BASE_ID)){const src=WEEKS.find(W=>W.semaine>BASE_ID);const jk=src?src.menus.filter(m=>!Object.values(src.imposes).includes(m.id)):[];WEEKS.unshift(baseWeek(jk))}
+  WEEKS.sort((x,y)=>x.semaine.localeCompare(y.semaine));
   if(sb){const c=await sb.from('choix').select('*');CHOIX=c.data||[];
     sb.channel('diners').on('postgres_changes',{event:'*',schema:'public',table:'choix'},async()=>{const c2=await sb.from('choix').select('*');if(!c2.error){CHOIX=c2.data;if(CUR!=='base')show(CUR);drawHist()}}).subscribe()}
   else{try{CHOIX=JSON.parse(localStorage.getItem('diners-choix'))||[]}catch(_){}}
   drawSwitch();
   let v=null;try{v=localStorage.getItem('diners-semaine-vue')}catch(_){}
   const t=todayISO(),auto=[...WEEKS].reverse().find(W=>W.semaine<=t);
-  show(v&&(v==='base'||WEEKS.some(W=>W.semaine===v))?v:auto?auto.semaine:'base');drawHist();
+  if(v==='base')v=BASE_ID;
+  show(v&&WEEKS.some(W=>W.semaine===v)?v:auto?auto.semaine:BASE_ID);drawHist();
 }
-drawHist();boot();
+boot();
 /* coups de cœur */
 const FKEY='diners-favoris-v1';
 let favs={};
