@@ -1,0 +1,1146 @@
+{
+ "semaine": "2027-01-04",
+ "titre": "Semaine du 4 janvier",
+ "imposes": {
+  "lundi": "pates-choufleur",
+  "mardi": "chili-doux",
+  "mercredi": "endives-jambon",
+  "jeudi": "merlu-papillote",
+  "samedi": "lasagnes-butternut",
+  "dimanche": "poulet-roti-racines"
+ },
+ "menus": [
+  {
+   "id": "pates-choufleur",
+   "when": "Semaine",
+   "type": "carbo",
+   "c": "#ffe800",
+   "time": "30 min",
+   "title": "Pâtes au chou-fleur rôti, chapelure dorée au citron",
+   "sub": "Le chou-fleur grillé devient sucré et noisette, la chapelure croustille sur les pâtes.",
+   "why": "Une grande assiette de pâtes la veille du run de mardi : de l'énergie lente pour le lendemain.",
+   "plate": {
+    "seed": 201,
+    "base": "#f6d77a",
+    "food": [
+     {
+      "k": "tube",
+      "n": 9,
+      "s": 10,
+      "c": "#f9e3a0",
+      "r": 30
+     },
+     {
+      "k": "chunk",
+      "n": 7,
+      "s": 9,
+      "c": "#fff6df",
+      "r": 45
+     },
+     {
+      "k": "dot",
+      "n": 14,
+      "s": 2,
+      "c": "#c98a2e"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "700 g",
+     "pâtes courtes (rigatoni ou penne)"
+    ],
+    [
+     "1",
+     "gros chou-fleur"
+    ],
+    [
+     "2",
+     "gousses d'ail"
+    ],
+    [
+     "80 g",
+     "chapelure (ou pain rassis mixé)"
+    ],
+    [
+     "1",
+     "citron non traité"
+    ],
+    [
+     "80 g",
+     "parmesan râpé"
+    ],
+    [
+     "1 bouquet",
+     "persil plat"
+    ],
+    [
+     "",
+     "huile d'olive, sel, poivre (adultes)"
+    ]
+   ],
+   "steps": [
+    "Préchauffez le four à 220 °C. Détaillez le chou-fleur en petits bouquets de la taille d'une noix, coupez le gros pied en dés de 1 cm.",
+    "Étalez-les sur une plaque avec 4 cuillères à soupe d'huile, mélangez avec les mains. Enfournez 20 min en remuant à mi-cuisson : les bords doivent être bien dorés, presque bruns.",
+    "Pendant ce temps, faites chauffer une grande casserole d'eau salée pour les pâtes.",
+    "Dans une poêle, faites dorer la chapelure 3 min à feu moyen avec 2 cuillères à soupe d'huile et l'ail écrasé, en remuant sans arrêt. Hors du feu, ajoutez le zeste râpé du citron et le persil haché.",
+    "Faites cuire les pâtes selon le paquet. Gardez une louche d'eau de cuisson avant d'égoutter.",
+    "Mélangez pâtes, chou-fleur, parmesan et l'eau de cuisson : ça fait une sauce légère. Servez les filles, mettez 2 parts en boîte, puis parsemez la chapelure et un filet de citron sur les assiettes des adultes."
+   ],
+   "baby": [
+    "Pâtes bien cuites et petits bouquets fondants, sans chapelure (trop sèche).",
+    "Un peu de parmesan, pas de sel."
+   ],
+   "kid": [
+    "« Les petits nuages grillés » : elle cherche les plus dorés.",
+    "Elle saupoudre la chapelure dans son assiette."
+   ],
+   "dessert": [
+    "Yaourt & miel",
+    "Un yaourt nature avec un filet de miel (ou de compote pour la petite)."
+   ],
+   "lunch": "Se mange tiède ou froid en salade, avec un filet d'huile et de citron. 2 jours au frigo, chapelure à part.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "chili-doux",
+   "when": "Semaine",
+   "type": "both",
+   "c": "#f15060",
+   "time": "35 min",
+   "title": "Chili doux au bœuf & haricots rouges, riz et yaourt",
+   "sub": "Un chili tout en douceur, épaissi aux légumes, avec une cuillère de yaourt frais.",
+   "why": "Riz pour le carburant, bœuf et haricots pour les muscles : parfait un soir de run.",
+   "plate": {
+    "seed": 202,
+    "base": "#b8432f",
+    "half": "#fffaf0",
+    "food": [
+     {
+      "k": "dot",
+      "n": 14,
+      "s": 5,
+      "c": "#7a1f1f",
+      "r": 50
+     },
+     {
+      "k": "chunk",
+      "n": 8,
+      "s": 6,
+      "c": "#e98a3a",
+      "r": 45
+     },
+     {
+      "k": "dot",
+      "n": 12,
+      "s": 3,
+      "c": "#fffaf0"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "600 g",
+     "bœuf haché 5 %"
+    ],
+    [
+     "2 boîtes (2 × 400 g)",
+     "haricots rouges"
+    ],
+    [
+     "2 boîtes (2 × 400 g)",
+     "tomates concassées"
+    ],
+    [
+     "2",
+     "oignons"
+    ],
+    [
+     "2",
+     "carottes"
+    ],
+    [
+     "1",
+     "poivron rouge (ou une 3e carotte)"
+    ],
+    [
+     "2 c. à café",
+     "cumin + 1 c. à café paprika doux"
+    ],
+    [
+     "500 g",
+     "riz basmati"
+    ],
+    [
+     "400 g",
+     "yaourt nature"
+    ],
+    [
+     "",
+     "huile, sel, piment d'Espelette (adultes)"
+    ]
+   ],
+   "steps": [
+    "Émincez les oignons finement. Râpez les carottes (gros trous). Coupez le poivron en dés de 1 cm.",
+    "Dans une grande cocotte, faites revenir les oignons 5 min dans 2 cuillères d'huile à feu moyen, jusqu'à ce qu'ils soient translucides.",
+    "Montez le feu, ajoutez le bœuf et émiettez-le à la cuillère en bois 5 min, jusqu'à ce qu'il ne soit plus rose. Ajoutez cumin et paprika, remuez 1 min.",
+    "Ajoutez carottes, poivron, tomates et haricots rincés et égouttés. Laissez mijoter 20 min à petit feu, couvercle entrouvert, en remuant de temps en temps : la sauce doit épaissir.",
+    "Pendant ce temps, faites cuire le riz : rincez-le, puis 1,5 fois son volume d'eau, 12 min à couvert à feu doux, et 5 min de repos hors du feu.",
+    "Servez les filles, mettez 2 parts en boîte, puis salez le reste et ajoutez une pincée d'Espelette pour les adultes. Une cuillère de yaourt sur chaque assiette."
+   ],
+   "baby": [
+    "Riz et chili écrasés grossièrement à la fourchette, haricots écrasés pour éviter qu'ils roulent.",
+    "Pas de sel ni d'Espelette, une cuillère de yaourt."
+   ],
+   "kid": [
+    "Elle fait un « volcan » de riz avec la lave de chili.",
+    "Elle pose le yaourt en neige sur le volcan."
+   ],
+   "dessert": [
+    "Clémentines",
+    "En quartiers, pour tout le monde."
+   ],
+   "lunch": "Encore meilleur le lendemain : réchauffez au micro-ondes 2 min avec le riz. 3 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "endives-jambon",
+   "when": "Semaine",
+   "type": "both",
+   "c": "#765ba7",
+   "time": "40 min",
+   "title": "Endives au jambon gratinées, pommes de terre vapeur",
+   "sub": "Le classique de l'hiver, en version douce : endives bien fondantes, béchamel légère, croûte dorée.",
+   "why": "Pommes de terre et jambon : un plat complet qui recharge et répare après le run de mercredi.",
+   "plate": {
+    "seed": 203,
+    "base": "#f3d6a0",
+    "half": "#ffe7b0",
+    "food": [
+     {
+      "k": "tube",
+      "n": 6,
+      "s": 14,
+      "c": "#fff3c4",
+      "r": 20
+     },
+     {
+      "k": "chunk",
+      "n": 6,
+      "s": 9,
+      "c": "#ffb0bf",
+      "r": 30
+     },
+     {
+      "k": "dot",
+      "n": 12,
+      "s": 3,
+      "c": "#c98a2e"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "12",
+     "endives"
+    ],
+    [
+     "12",
+     "tranches de jambon blanc"
+    ],
+    [
+     "1 kg",
+     "pommes de terre"
+    ],
+    [
+     "50 g",
+     "beurre + 50 g farine"
+    ],
+    [
+     "70 cl",
+     "lait"
+    ],
+    [
+     "100 g",
+     "emmental râpé"
+    ],
+    [
+     "1",
+     "pincée de muscade"
+    ],
+    [
+     "",
+     "sel, poivre (adultes)"
+    ]
+   ],
+   "steps": [
+    "Coupez le pied des endives (1 cm) et retirez au couteau le petit cône dur à la base : c'est lui qui donne l'amertume.",
+    "Faites cuire les endives 15 min à la vapeur (ou dans une poêle couverte avec un fond d'eau). Pressez-les doucement dans une passoire : elles doivent rendre leur eau, sinon le gratin sera liquide.",
+    "En même temps, épluchez les pommes de terre, coupez-les en deux et faites-les cuire 20 min à la vapeur.",
+    "Béchamel : faites fondre le beurre dans une casserole, ajoutez la farine, remuez 1 min au fouet. Versez le lait froid d'un coup en fouettant, puis remuez à feu moyen 5 min jusqu'à ce qu'elle nappe la cuillère. Muscade.",
+    "Préchauffez le four en grill à 220 °C. Roulez chaque endive dans une tranche de jambon, rangez-les dans un grand plat, nappez de béchamel et parsemez d'emmental.",
+    "Gratinez 10 min sur la grille du haut, jusqu'à ce que le dessus soit bien doré. Servez avec les pommes de terre, salez et poivrez à table pour les adultes."
+   ],
+   "baby": [
+    "Endive et jambon coupés en petits morceaux, nappés de béchamel.",
+    "Pomme de terre écrasée, pas de sel (le jambon l'est déjà)."
+   ],
+   "kid": [
+    "« Les rouleaux surprise » : elle déroule pour trouver l'endive.",
+    "Une demi-portion d'endive pour commencer, avec beaucoup de sauce."
+   ],
+   "dessert": [
+    "Poires",
+    "En lamelles, avec un carré de chocolat pour les grands."
+   ],
+   "lunch": "Se réchauffe au four ou au micro-ondes 3 min. 2 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "merlu-papillote",
+   "when": "Semaine",
+   "type": "recup",
+   "c": "#0078bf",
+   "time": "30 min",
+   "title": "Merlu en papillote, poireaux à la crème & riz",
+   "sub": "Un poisson qui cuit tout seul sur un lit de poireaux fondants, à ouvrir à table.",
+   "why": "Le lendemain des runs : protéines légères du poisson, riz pour refaire le plein, poireaux pour la digestion.",
+   "plate": {
+    "seed": 204,
+    "base": "#f7ecd0",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 5,
+      "s": 13,
+      "c": "#ffffff",
+      "r": 40
+     },
+     {
+      "k": "ring",
+      "n": 8,
+      "s": 7,
+      "c": "#9ccc65"
+     },
+     {
+      "k": "dot",
+      "n": 10,
+      "s": 3,
+      "c": "#ffe800"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "1 kg",
+     "dos de merlu (ou lieu, ou cabillaud)"
+    ],
+    [
+     "4",
+     "poireaux"
+    ],
+    [
+     "20 cl",
+     "crème fraîche"
+    ],
+    [
+     "1",
+     "citron"
+    ],
+    [
+     "500 g",
+     "riz"
+    ],
+    [
+     "30 g",
+     "beurre"
+    ],
+    [
+     "",
+     "aneth ou ciboulette, sel, poivre (adultes)"
+    ]
+   ],
+   "steps": [
+    "Préchauffez le four à 200 °C. Coupez le vert foncé des poireaux, fendez les blancs en deux et rincez-les sous l'eau, puis émincez-les en demi-rondelles de 5 mm.",
+    "Faites fondre les poireaux 10 min dans une sauteuse avec le beurre, à feu doux et à couvert : ils doivent être tendres, pas dorés. Ajoutez la crème et laissez 2 min.",
+    "Lancez le riz : rincé, 1,5 fois son volume d'eau, 12 min à couvert puis 5 min de repos.",
+    "Découpez 6 grands carrés de papier cuisson. Sur chacun : une cuillerée de poireaux, une part de poisson, une rondelle de citron. Fermez en repliant les bords plusieurs fois.",
+    "Enfournez 12 min : le poisson doit être blanc et se défaire en lamelles.",
+    "Ouvrez les papillotes à table. Sel, poivre et herbes pour les adultes. Mettez 2 parts (poisson, poireaux et riz) en boîte."
+   ],
+   "baby": [
+    "Poisson émietté en vérifiant les arêtes, avec les poireaux et le riz.",
+    "Sans sel ni citron."
+   ],
+   "kid": [
+    "Elle ouvre sa « lettre surprise » toute seule.",
+    "Les poireaux bien mélangés au riz passent mieux."
+   ],
+   "dessert": [
+    "Pomme au four express",
+    "Une demi-pomme au micro-ondes 3 min avec une pincée de cannelle."
+   ],
+   "lunch": "Riz et poireaux se réchauffent bien ; le poisson se mange tiède. À manger le lendemain.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "orecchiette-saucisse",
+   "when": "Semaine",
+   "type": "carbo",
+   "c": "#00a95c",
+   "time": "30 min",
+   "title": "Orecchiette aux brocolis & saucisse émiettée",
+   "sub": "Le plat des Pouilles : des petites oreilles de pâtes qui retiennent la sauce aux brocolis.",
+   "why": "Une assiette de pâtes complète, idéale la veille d'une sortie.",
+   "plate": {
+    "seed": 205,
+    "base": "#f6d77a",
+    "food": [
+     {
+      "k": "ring",
+      "n": 10,
+      "s": 9,
+      "c": "#f9e3a0"
+     },
+     {
+      "k": "tree",
+      "n": 8,
+      "s": 7,
+      "c": "#2f8a3e"
+     },
+     {
+      "k": "chunk",
+      "n": 7,
+      "s": 6,
+      "c": "#b8613a",
+      "r": 45
+     }
+    ]
+   },
+   "ing": [
+    [
+     "700 g",
+     "orecchiette (ou coquillettes)"
+    ],
+    [
+     "2",
+     "brocolis"
+    ],
+    [
+     "4",
+     "saucisses de Toulouse (environ 450 g)"
+    ],
+    [
+     "3",
+     "gousses d'ail"
+    ],
+    [
+     "60 g",
+     "parmesan"
+    ],
+    [
+     "",
+     "huile d'olive, piment d'Espelette (adultes)"
+    ]
+   ],
+   "steps": [
+    "Mettez à chauffer une grande casserole d'eau salée. Détaillez les brocolis en petites fleurettes, épluchez la tige et coupez-la en dés.",
+    "Retirez la peau des saucisses (fendez-la au couteau) et émiettez la chair.",
+    "Dans une grande poêle, faites dorer la chair 8 min à feu moyen-vif avec un filet d'huile, en l'émiettant : elle doit être bien colorée. Ajoutez l'ail écrasé 1 min.",
+    "Plongez les pâtes et les brocolis ensemble dans l'eau bouillante, pour le temps indiqué sur le paquet. Les brocolis vont devenir très tendres : c'est voulu, ils font la sauce.",
+    "Gardez une grosse louche d'eau, égouttez, versez dans la poêle avec la saucisse et l'eau. Mélangez 2 min en écrasant un peu les brocolis.",
+    "Parmesan, puis servez. Espelette pour les adultes. 2 parts en boîte."
+   ],
+   "baby": [
+    "Pâtes très cuites et brocolis écrasés ; peu de saucisse (salée), en miettes fines.",
+    "Pas de piment."
+   ],
+   "kid": [
+    "Elle met une pâte au bout de chaque doigt.",
+    "Elle choisit ses « petits arbres »."
+   ],
+   "dessert": [
+    "Kiwis",
+    "Coupés en deux, à la petite cuillère."
+   ],
+   "lunch": "Se réchauffe à la poêle avec un fond d'eau. 2 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "poulet-paprika",
+   "when": "Semaine",
+   "type": "both",
+   "c": "#e2a400",
+   "time": "35 min",
+   "title": "Poulet au paprika doux, riz pilaf & petits pois",
+   "sub": "Une sauce orangée et crémeuse, des petits pois qui roulent : les enfants adorent.",
+   "why": "Volaille et riz : de quoi récupérer et préparer le run suivant.",
+   "plate": {
+    "seed": 206,
+    "base": "#e8933a",
+    "half": "#fffaf0",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 7,
+      "s": 10,
+      "c": "#f7c58a",
+      "r": 40
+     },
+     {
+      "k": "dot",
+      "n": 16,
+      "s": 3,
+      "c": "#7bbf4a"
+     },
+     {
+      "k": "dot",
+      "n": 10,
+      "s": 4,
+      "c": "#fff6df"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "1 kg",
+     "hauts de cuisse de poulet désossés (ou blancs)"
+    ],
+    [
+     "2",
+     "oignons"
+    ],
+    [
+     "1 boîte (400 g)",
+     "tomates concassées"
+    ],
+    [
+     "2 c. à soupe",
+     "paprika doux"
+    ],
+    [
+     "20 cl",
+     "crème fraîche"
+    ],
+    [
+     "500 g",
+     "riz"
+    ],
+    [
+     "400 g",
+     "petits pois surgelés"
+    ],
+    [
+     "",
+     "huile, sel, poivre (adultes)"
+    ]
+   ],
+   "steps": [
+    "Coupez le poulet en morceaux de 3 cm. Émincez les oignons.",
+    "Riz pilaf : dans une casserole, faites revenir 1 oignon émincé avec 1 cuillère d'huile 3 min, ajoutez le riz et remuez 1 min jusqu'à ce qu'il devienne nacré. Versez 1,5 fois son volume d'eau, couvrez, 12 min à feu doux, puis 5 min de repos.",
+    "Dans une sauteuse, faites dorer le poulet 6 min à feu vif avec 2 cuillères d'huile, en deux fois pour qu'il colore au lieu de bouillir.",
+    "Ajoutez l'autre oignon, baissez le feu, 3 min. Saupoudrez le paprika, remuez 30 secondes (il brûle vite).",
+    "Versez les tomates, laissez mijoter 10 min à couvert. Ajoutez les petits pois les 5 dernières minutes, puis la crème.",
+    "Servez, salez et poivrez les assiettes des adultes. 2 parts en boîte."
+   ],
+   "baby": [
+    "Poulet en petits morceaux tendres, petits pois écrasés.",
+    "Sans sel."
+   ],
+   "kid": [
+    "« Le poulet orange » : elle trouve tous les petits pois verts.",
+    "Elle tasse son riz dans un verre pour faire un château."
+   ],
+   "dessert": [
+    "Fromage blanc & clémentine",
+    "Fromage blanc avec des quartiers de clémentine."
+   ],
+   "lunch": "Se réchauffe très bien au micro-ondes. 3 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "maquereau-endives",
+   "when": "Semaine",
+   "type": "recup",
+   "c": "#ff48b0",
+   "time": "25 min",
+   "title": "Maquereau rôti, pommes de terre & salade endives-pomme-noix",
+   "sub": "Un poisson plein de goût, rôti en 10 minutes, avec une salade croquante et sucrée.",
+   "why": "Le maquereau est riche en oméga-3, parfait pour récupérer.",
+   "plate": {
+    "seed": 207,
+    "base": "#f3ead8",
+    "half": "#ffe7b0",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 4,
+      "s": 14,
+      "c": "#8fa3b8",
+      "r": 30
+     },
+     {
+      "k": "leaf",
+      "n": 8,
+      "s": 8,
+      "c": "#f4f0a8",
+      "r": 45
+     },
+     {
+      "k": "dot",
+      "n": 8,
+      "s": 4,
+      "c": "#c98a2e"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "6",
+     "filets de maquereau frais (ou 12 petits)"
+    ],
+    [
+     "1 kg",
+     "pommes de terre grenaille"
+    ],
+    [
+     "4",
+     "endives"
+    ],
+    [
+     "2",
+     "pommes"
+    ],
+    [
+     "50 g",
+     "cerneaux de noix"
+    ],
+    [
+     "1 c. à soupe",
+     "moutarde + 3 c. à soupe huile + 1 c. à soupe vinaigre"
+    ],
+    [
+     "",
+     "sel, poivre (adultes)"
+    ]
+   ],
+   "steps": [
+    "Préchauffez le four à 220 °C. Coupez les pommes de terre en deux, mélangez-les avec 2 cuillères d'huile sur une plaque, enfournez 25 min.",
+    "Préparez la vinaigrette dans le saladier : moutarde, vinaigre, puis l'huile en fouettant.",
+    "Émincez les endives en rondelles de 1 cm (sans le petit cône dur), coupez les pommes en petits dés. Concassez les noix.",
+    "Quand il reste 10 min aux pommes de terre, posez les filets de maquereau côté peau sur une autre plaque huilée. Enfournez 8 à 10 min : la chair devient opaque.",
+    "Mélangez endives, pommes et noix avec la vinaigrette au dernier moment.",
+    "Servez. Salez et poivrez les adultes. Le maquereau des restes se garde à part."
+   ],
+   "baby": [
+    "Maquereau émietté sans arêtes (vérifiez bien), pomme de terre écrasée.",
+    "Pomme crue râpée à la place de la salade."
+   ],
+   "kid": [
+    "Elle croque les dés de pomme dans la salade.",
+    "Le poisson émietté sur la pomme de terre, comme une tartine."
+   ],
+   "dessert": [
+    "Yaourt aux fruits secs",
+    "Yaourt nature, raisins secs et une noix pour les grands."
+   ],
+   "lunch": "Le maquereau froid émietté sur des pommes de terre tièdes avec la salade : un bon déjeuner. 1 jour au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "oeufs-cocotte",
+   "when": "Semaine",
+   "type": "recup",
+   "c": "#ff6c2f",
+   "time": "25 min",
+   "title": "Œufs cocotte aux épinards, velouté de carottes & mouillettes",
+   "sub": "Un dîner doux et rapide : un velouté orange, un œuf coulant à tremper.",
+   "why": "Les œufs, protéines complètes, et les légumes pour une soirée légère après l'effort.",
+   "plate": {
+    "seed": 208,
+    "base": "#ff9a3c",
+    "half": "#f3d6a0",
+    "food": [
+     {
+      "k": "dot",
+      "n": 3,
+      "s": 16,
+      "c": "#fffaf0",
+      "r": 60
+     },
+     {
+      "k": "dot",
+      "n": 3,
+      "s": 7,
+      "c": "#ffc21a",
+      "r": 60
+     },
+     {
+      "k": "leaf",
+      "n": 6,
+      "s": 7,
+      "c": "#2e7d3a",
+      "r": 45
+     }
+    ]
+   },
+   "ing": [
+    [
+     "1 kg",
+     "carottes"
+    ],
+    [
+     "1",
+     "oignon"
+    ],
+    [
+     "1",
+     "pomme de terre"
+    ],
+    [
+     "10",
+     "œufs"
+    ],
+    [
+     "400 g",
+     "épinards surgelés"
+    ],
+    [
+     "20 cl",
+     "crème fraîche"
+    ],
+    [
+     "1",
+     "baguette (de préférence de la veille)"
+    ],
+    [
+     "",
+     "beurre, sel, poivre (adultes)"
+    ]
+   ],
+   "steps": [
+    "Velouté : épluchez et coupez carottes, oignon et pomme de terre en rondelles. Couvrez à peine d'eau, 20 min à feu moyen, puis mixez. Ajoutez de l'eau s'il est trop épais.",
+    "Faites décongeler les épinards à la poêle 5 min, pressez-les pour retirer l'eau, ajoutez la moitié de la crème.",
+    "Préchauffez le four à 180 °C. Faites chauffer de l'eau dans une bouilloire.",
+    "Beurrez 10 ramequins, mettez une cuillère d'épinards dans chacun, cassez un œuf par-dessus, une cuillère de crème.",
+    "Posez les ramequins dans un plat, versez l'eau chaude à mi-hauteur. Enfournez 10 à 12 min : le blanc doit être pris, le jaune encore tremblant.",
+    "Coupez le pain en mouillettes, faites-les griller. Sel et poivre à table pour les adultes."
+   ],
+   "baby": [
+    "Œuf bien cuit (jaune pris), écrasé avec les épinards.",
+    "Velouté sans sel."
+   ],
+   "kid": [
+    "Elle trempe ses mouillettes dans son œuf.",
+    "Un fond de velouté dans un verre, comme un jus."
+   ],
+   "dessert": [
+    "Pommes",
+    "En quartiers."
+   ],
+   "lunch": "Le velouté se garde 3 jours ; prévoyez 2 œufs durs à part pour le midi.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "lasagnes-butternut",
+   "when": "Week-end",
+   "type": "carbo",
+   "c": "#00a95c",
+   "time": "1 h 20",
+   "title": "Lasagnes butternut, épinards & ricotta",
+   "sub": "Des couches orange et vertes, fondantes et dorées, sans viande et pleines de goût.",
+   "why": "Le plat de pâtes du samedi soir, avant la sortie longue du dimanche.",
+   "plate": {
+    "seed": 209,
+    "base": "#e2843a",
+    "half": "#f7c58a",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 8,
+      "s": 10,
+      "c": "#ffb35c",
+      "r": 30
+     },
+     {
+      "k": "leaf",
+      "n": 8,
+      "s": 7,
+      "c": "#2e7d3a",
+      "r": 40
+     },
+     {
+      "k": "dot",
+      "n": 14,
+      "s": 4,
+      "c": "#fffaf0"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "1",
+     "courge butternut (environ 1,5 kg)"
+    ],
+    [
+     "500 g",
+     "épinards surgelés"
+    ],
+    [
+     "500 g",
+     "ricotta"
+    ],
+    [
+     "15",
+     "feuilles de lasagnes (sans précuisson)"
+    ],
+    [
+     "60 g",
+     "beurre + 60 g farine + 80 cl lait (béchamel)"
+    ],
+    [
+     "150 g",
+     "mozzarella"
+    ],
+    [
+     "80 g",
+     "parmesan"
+    ],
+    [
+     "1",
+     "gousse d'ail"
+    ],
+    [
+     "",
+     "muscade, sel, poivre"
+    ]
+   ],
+   "steps": [
+    "Préchauffez le four à 200 °C. Épluchez la butternut à l'économe, retirez les graines, coupez en dés de 2 cm. Rôtissez 25 min sur une plaque avec un filet d'huile.",
+    "Faites décongeler les épinards à la poêle avec l'ail écrasé, pressez-les fort. Mélangez-les avec la ricotta et la moitié du parmesan.",
+    "Écrasez la butternut rôtie à la fourchette en purée grossière.",
+    "Béchamel : beurre fondu, farine 1 min, lait froid d'un coup en fouettant, 6 min à feu moyen jusqu'à ce qu'elle nappe. Muscade.",
+    "Dans un grand plat : un peu de béchamel, des feuilles, butternut, béchamel, feuilles, ricotta-épinards, béchamel ; recommencez. Terminez par feuilles, béchamel, mozzarella déchirée et parmesan.",
+    "Baissez le four à 180 °C, enfournez 40 min : le dessus doit être doré et la pointe d'un couteau doit traverser les pâtes sans résistance. Laissez reposer 10 min avant de couper."
+   ],
+   "baby": [
+    "Petits carrés de lasagne, bien fondants.",
+    "Assaisonnement léger (parmesan déjà salé)."
+   ],
+   "kid": [
+    "Elle monte les couches avec vous : une feuille, une cuillère.",
+    "« Les lasagnes orange » sans viande, elle compte les étages."
+   ],
+   "dessert": [
+    "Galette des rois",
+    "C'est la saison : une galette à partager, avec la fève pour la grande (pas de fève pour la petite)."
+   ],
+   "lunch": "Une part réchauffée au four ou au micro-ondes. 3 jours au frigo, se congèle bien.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "poulet-roti-racines",
+   "when": "Week-end",
+   "type": "recup",
+   "c": "#ff6c2f",
+   "time": "1 h 30",
+   "title": "Poulet rôti du dimanche & légumes racines au four",
+   "sub": "La peau dorée, le jus au fond du plat, panais et carottes caramélisés autour.",
+   "why": "Après la sortie longue : protéines, légumes et pommes de terre pour bien récupérer.",
+   "plate": {
+    "seed": 210,
+    "base": "#c98a4a",
+    "half": "#ffe7b0",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 3,
+      "s": 18,
+      "c": "#e8a457",
+      "r": 30
+     },
+     {
+      "k": "tube",
+      "n": 8,
+      "s": 8,
+      "c": "#f2c879",
+      "r": 30
+     },
+     {
+      "k": "chunk",
+      "n": 8,
+      "s": 7,
+      "c": "#ff8a3c",
+      "r": 45
+     }
+    ]
+   },
+   "ing": [
+    [
+     "1",
+     "gros poulet fermier (environ 2 kg)"
+    ],
+    [
+     "4",
+     "panais"
+    ],
+    [
+     "6",
+     "carottes"
+    ],
+    [
+     "1 kg",
+     "pommes de terre"
+    ],
+    [
+     "2",
+     "oignons rouges"
+    ],
+    [
+     "1",
+     "citron + 1 tête d'ail"
+    ],
+    [
+     "4 brins",
+     "thym"
+    ],
+    [
+     "50 g",
+     "beurre mou"
+    ],
+    [
+     "",
+     "huile, sel, poivre"
+    ]
+   ],
+   "steps": [
+    "Sortez le poulet du frigo 30 min avant. Préchauffez le four à 200 °C.",
+    "Glissez le citron coupé en deux, 3 gousses d'ail et le thym dans le poulet. Frottez-le de beurre, salez légèrement, posez-le dans un grand plat.",
+    "Épluchez panais, carottes et pommes de terre ; coupez-les en tronçons de même taille (environ 4 cm) pour qu'ils cuisent ensemble. Coupez les oignons en quartiers.",
+    "Disposez les légumes autour du poulet avec 3 cuillères d'huile et le reste de l'ail en chemise. Enfournez 1 h 15.",
+    "Toutes les 20 min, arrosez le poulet avec le jus et retournez les légumes. Il est cuit quand le jus qui coule de la cuisse piquée est clair.",
+    "Laissez reposer le poulet 10 min sous une feuille d'aluminium, puis découpez. Gardez une cuisse et une aile pour les midis."
+   ],
+   "baby": [
+    "Blanc de poulet en petits morceaux, carottes et panais écrasés.",
+    "Sans peau ni sel."
+   ],
+   "kid": [
+    "Elle a le pilon, qu'elle mange avec les mains.",
+    "« Les frites de panais » : elle les compare aux carottes."
+   ],
+   "dessert": [
+    "Riz au lait express",
+    "Ou une compote pomme-poire faite maison."
+   ],
+   "lunch": "Le poulet effiloché en sandwich ou sur une salade, les légumes réchauffés. 2 jours au frigo ; la carcasse fait un bouillon.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "filet-mignon",
+   "when": "Week-end",
+   "type": "both",
+   "c": "#765ba7",
+   "time": "50 min",
+   "title": "Filet mignon à la moutarde, carottes au cumin & semoule",
+   "sub": "Une viande tendre et rosée, une sauce moutarde douce, des carottes qui sentent bon.",
+   "why": "Viande maigre et semoule, ça répare et ça recharge.",
+   "plate": {
+    "seed": 211,
+    "base": "#d9b77a",
+    "half": "#f6e7a8",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 6,
+      "s": 11,
+      "c": "#e8a0a0",
+      "r": 40
+     },
+     {
+      "k": "ring",
+      "n": 10,
+      "s": 6,
+      "c": "#ff8a3c"
+     },
+     {
+      "k": "dot",
+      "n": 16,
+      "s": 2,
+      "c": "#f6e7a8"
+     }
+    ]
+   },
+   "ing": [
+    [
+     "2",
+     "filets mignons de porc (environ 1 kg)"
+    ],
+    [
+     "1 kg",
+     "carottes"
+    ],
+    [
+     "1 c. à café",
+     "cumin"
+    ],
+    [
+     "500 g",
+     "semoule"
+    ],
+    [
+     "2 c. à soupe",
+     "moutarde à l'ancienne"
+    ],
+    [
+     "20 cl",
+     "crème fraîche"
+    ],
+    [
+     "1",
+     "échalote"
+    ],
+    [
+     "",
+     "huile, beurre, sel, poivre"
+    ]
+   ],
+   "steps": [
+    "Préchauffez le four à 180 °C. Épluchez les carottes et coupez-les en rondelles de 5 mm.",
+    "Faites revenir les carottes 5 min à la poêle avec un peu de beurre et le cumin, puis ajoutez un verre d'eau et laissez cuire à couvert 20 min, jusqu'à ce qu'elles soient fondantes.",
+    "Dans une cocotte, faites dorer les filets mignons 2 min sur chaque face à feu vif avec un filet d'huile. Enfournez la cocotte 20 min : à cœur, la viande doit rester légèrement rosée.",
+    "Semoule : versez la même quantité d'eau bouillante salée, une noisette de beurre, couvrez 5 min, puis égrenez à la fourchette.",
+    "Sortez la viande, emballez-la dans de l'aluminium. Dans la cocotte, faites revenir l'échalote 1 min, ajoutez la moutarde, la crème et un fond d'eau. Raclez le fond, laissez réduire 3 min.",
+    "Coupez la viande en tranches de 1 cm, nappez de sauce. Servez avec carottes et semoule."
+   ],
+   "baby": [
+    "Viande bien cuite en tout petits morceaux, carottes écrasées, semoule.",
+    "Sauce sans moutarde (prélevez un peu de crème avant)."
+   ],
+   "kid": [
+    "« Les pièces d'or » : les rondelles de carotte.",
+    "Elle verse sa sauce toute seule."
+   ],
+   "dessert": [
+    "Galette des rois",
+    "Le reste de la galette, ou des clémentines."
+   ],
+   "lunch": "Les tranches se mangent froides avec la semoule en taboulé. 2 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  },
+  {
+   "id": "tartiflette-legere",
+   "when": "Week-end",
+   "type": "carbo",
+   "c": "#0078bf",
+   "time": "1 h",
+   "title": "Tartiflette légère au reblochon, salade verte",
+   "sub": "La version raisonnable du plat de montagne : moins de crème, autant de bonheur.",
+   "why": "Pommes de terre en quantité : parfait la veille d'une longue sortie.",
+   "plate": {
+    "seed": 212,
+    "base": "#f2d08a",
+    "half": "#ffe7b0",
+    "food": [
+     {
+      "k": "chunk",
+      "n": 9,
+      "s": 10,
+      "c": "#f7e7b0",
+      "r": 30
+     },
+     {
+      "k": "dot",
+      "n": 8,
+      "s": 9,
+      "c": "#fff6df",
+      "r": 50
+     },
+     {
+      "k": "chunk",
+      "n": 8,
+      "s": 4,
+      "c": "#c9705a",
+      "r": 45
+     }
+    ]
+   },
+   "ing": [
+    [
+     "2 kg",
+     "pommes de terre (à chair ferme)"
+    ],
+    [
+     "1",
+     "reblochon"
+    ],
+    [
+     "200 g",
+     "lardons (ou dés de jambon)"
+    ],
+    [
+     "2",
+     "oignons"
+    ],
+    [
+     "15 cl",
+     "crème fraîche légère"
+    ],
+    [
+     "1",
+     "salade (scarole ou mâche)"
+    ],
+    [
+     "",
+     "vinaigrette, poivre"
+    ]
+   ],
+   "steps": [
+    "Lavez les pommes de terre et faites-les cuire 20 min dans l'eau salée, avec la peau : la pointe du couteau doit entrer facilement. Préchauffez le four à 200 °C.",
+    "Pendant ce temps, faites dorer les lardons 5 min à sec dans une poêle, ajoutez les oignons émincés et laissez fondre 8 min à feu doux.",
+    "Épluchez les pommes de terre tièdes et coupez-les en rondelles de 1 cm.",
+    "Dans un grand plat, mélangez pommes de terre, lardons-oignons et crème. Coupez le reblochon en deux dans l'épaisseur, puis en quatre ; posez les morceaux, croûte vers le haut.",
+    "Enfournez 20 min, jusqu'à ce que le fromage ait coulé et que le dessus soit doré.",
+    "Servez avec la salade bien assaisonnée pour équilibrer."
+   ],
+   "baby": [
+    "Pomme de terre écrasée avec un peu de fromage fondu, sans lardons (trop salés).",
+    "Pas de croûte."
+   ],
+   "kid": [
+    "Elle aide à poser les morceaux de fromage.",
+    "« Le plat qui fond » : elle regarde par la vitre du four."
+   ],
+   "dessert": [
+    "Clémentines",
+    "Pour finir léger."
+   ],
+   "lunch": "Se réchauffe à la poêle, croustillante. 2 jours au frigo.",
+   "bowl": {
+    "top": "#ffe800"
+   }
+  }
+ ]
+}
